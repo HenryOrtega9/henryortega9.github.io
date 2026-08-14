@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Henry Ortega · Projects</title>
-<meta name="description" content="Tools built around Claude Code: a watchOS client, an Obsidian chat plugin, a PTY bridge daemon, a hardware status display, and an Office file viewer.">
+<title>Henry Ortega</title>
+<meta name="description" content="Henry Ortega: MBA candidate in Finance building tools around Claude Code and analytics case studies on real financial data.">
 <link rel="icon" href="assets/askclaude-icon.png">
 <style>
   :root {
@@ -18,24 +18,24 @@
     --mint: #5fd4a7;
     --amber: #e3b341;
     --blue: #6cb2f5;
-    --red: #e06c75;
     --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
   body {
     background: var(--bg);
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
   }
   a { color: var(--coral); text-decoration: none; }
   a:hover { text-decoration: underline; }
-  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 24px; width: 100%; }
 
-  /* ---------- hero ---------- */
-  header { padding: 88px 0 56px; }
+  header { padding: 96px 0 40px; }
   .kicker {
     font-family: var(--mono);
     font-size: 13px;
@@ -43,22 +43,11 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
-  h1 { font-size: clamp(34px, 5.5vw, 54px); line-height: 1.12; margin: 10px 0 18px; font-weight: 700; }
+  h1 { font-size: clamp(36px, 6vw, 58px); line-height: 1.1; margin: 12px 0 20px; font-weight: 700; }
   h1 .accent { color: var(--coral); }
   .lede { max-width: 640px; color: var(--muted); font-size: 18px; }
-  .hero-links { margin-top: 26px; display: flex; gap: 12px; flex-wrap: wrap; }
-  .story {
-    margin-top: 36px;
-    max-width: 720px;
-    border-left: 3px solid var(--coral);
-    background: var(--panel);
-    border-radius: 0 10px 10px 0;
-    padding: 18px 22px;
-  }
-  .story h3 { font-size: 15px; margin-bottom: 8px; }
-  .story p { color: var(--muted); font-size: 15px; margin-bottom: 10px; }
-  .story p:last-child { margin-bottom: 0; }
-  .story strong { color: var(--text); }
+  .lede strong { color: var(--text); }
+  .hero-links { margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap; }
   .btn {
     display: inline-block;
     padding: 9px 18px;
@@ -69,328 +58,55 @@
     background: var(--panel);
   }
   .btn:hover { border-color: var(--coral); text-decoration: none; }
-  .btn.primary { background: var(--coral); border-color: var(--coral); color: #16110e; font-weight: 600; }
 
-  /* ---------- ecosystem diagram ---------- */
-  .diagram { margin: 24px auto 8px; }
-  .diagram-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-  }
-  .node {
+  /* ---------- entry cards ---------- */
+  .entries { padding: 24px 0 72px; flex: 1; }
+  .entry-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .entry {
+    display: flex;
+    flex-direction: column;
     background: var(--panel);
     border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 14px 16px;
-    text-align: center;
+    border-radius: 14px;
+    padding: 26px 26px 22px;
+    color: var(--text);
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
   }
-  .node b { display: block; font-size: 14px; }
-  .node span { font-size: 12px; color: var(--muted); }
-  .link-label {
-    text-align: center;
+  .entry:hover {
+    text-decoration: none;
+    transform: translateY(-3px);
+    box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+  }
+  .entry.claude:hover { border-color: var(--coral); }
+  .entry.finance:hover { border-color: var(--mint); }
+  .entry .icon { font-size: 30px; line-height: 1; margin-bottom: 14px; }
+  .entry.claude .icon { color: var(--coral); }
+  .entry.finance .icon { color: var(--mint); font-family: var(--mono); font-weight: 700; font-size: 24px; letter-spacing: -1px; padding: 3px 0; }
+  .entry h2 { font-size: 21px; margin-bottom: 8px; line-height: 1.3; }
+  .entry p { color: var(--muted); font-size: 14.5px; flex: 1; margin-bottom: 16px; }
+  .entry p strong { color: var(--text); }
+  .entry .chips { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 18px; }
+  .chip {
     font-family: var(--mono);
     font-size: 11px;
-    color: var(--muted);
-    padding: 2px 0;
-  }
-  .link-label::before { content: "│"; display: block; color: var(--line); }
-  .link-label::after { content: "▼"; display: block; color: var(--line); font-size: 9px; }
-  .hub {
-    margin-top: 14px;
-    background: linear-gradient(180deg, var(--panel-2), var(--panel));
-    border: 1px solid #3a2e28;
-    border-radius: 10px;
-    padding: 16px;
-    text-align: center;
-  }
-  .hub b { color: var(--coral); }
-  .hub span { display: block; font-size: 13px; color: var(--muted); }
-
-  /* ---------- sections / cards ---------- */
-  section { padding: 40px 0; border-top: 1px solid var(--line); }
-  .sec-head { margin-bottom: 8px; }
-  .sec-head .num { font-family: var(--mono); color: var(--coral); font-size: 14px; margin-right: 10px; }
-  h2 { font-size: 26px; display: inline; }
-  .repo-link { font-family: var(--mono); font-size: 13px; margin-left: 14px; white-space: nowrap; }
-  .tags { margin: 10px 0 16px; display: flex; gap: 8px; flex-wrap: wrap; }
-  .tag {
-    font-family: var(--mono);
-    font-size: 11.5px;
     color: var(--muted);
     border: 1px solid var(--line);
     border-radius: 99px;
     padding: 2px 10px;
   }
-  .cols { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 36px; align-items: center; }
-  .cols > * { min-width: 0; }
-  .cols.flip > .visual { order: -1; }
-  .copy p { color: var(--muted); margin-bottom: 12px; }
-  .copy ul { color: var(--muted); margin: 0 0 12px 18px; }
-  .copy li { margin-bottom: 6px; }
-  .copy strong { color: var(--text); }
-  @media (max-width: 800px) {
-    .cols, .diagram-grid { grid-template-columns: 1fr; }
-    .cols.flip > .visual { order: 0; }
-    .link-label::before, .link-label::after { display: none; }
-  }
-
-  /* ---------- watch mock ---------- */
-  .watch-scene { display: flex; gap: 28px; align-items: center; justify-content: center; flex-wrap: wrap; }
-  .watch {
-    width: 196px; height: 240px;
-    background: #000;
-    border: 3px solid #2c2f35;
-    border-radius: 46px;
-    position: relative;
-    padding: 18px 12px;
-    box-shadow: 0 18px 50px rgba(0,0,0,0.55);
-  }
-  .watch::after {
-    content: ""; position: absolute; right: -9px; top: 64px;
-    width: 6px; height: 34px; background: #2c2f35; border-radius: 3px;
-  }
-  .watch .face { height: 100%; overflow: hidden; display: flex; flex-direction: column; gap: 7px; }
-  .watch .title { font-size: 11px; color: var(--muted); text-align: center; font-family: var(--mono); }
-  .bubble {
-    max-width: 86%;
-    padding: 6px 10px;
-    border-radius: 12px;
-    font-size: 11px;
-    line-height: 1.4;
-  }
-  .bubble.user { align-self: flex-end; background: #1d4f8a; }
-  .bubble.bot  { align-self: flex-start; background: #23272e; }
-  .bubble .ptag { display: block; font-size: 8.5px; color: var(--amber); margin-top: 3px; font-family: var(--mono); }
-  .thinking { align-self: flex-start; font-size: 10px; color: var(--muted); padding-left: 4px; }
-  .thinking i { animation: blink 1.2s infinite; font-style: normal; }
-  .thinking i:nth-child(2) { animation-delay: 0.2s; }
-  .thinking i:nth-child(3) { animation-delay: 0.4s; }
-  @keyframes blink { 0%,100% { opacity: 0.2; } 50% { opacity: 1; } }
-  .comp-card { text-align: center; }
-  .comp-card svg { display: block; margin: 0 auto 8px; }
-  .comp-card span { font-size: 12px; color: var(--muted); }
-  .ring-anim { transition: stroke-dashoffset 1s ease; }
-
-  /* ---------- plugin chat mock ---------- */
-  .app-window {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 18px 50px rgba(0,0,0,0.45);
-    font-size: 12.5px;
-  }
-  .pill {
-    font-family: var(--mono); font-size: 10.5px;
-    border: 1px solid var(--line); border-radius: 99px;
-    padding: 2px 9px; color: var(--muted); white-space: nowrap;
-  }
-  .pill.model { color: var(--coral); border-color: #4a342b; }
-
-  /* ---------- obsidian sidebar mock (matches the real plugin's empty state) ---------- */
-  .obsidian-panel { background: #11151c; display: flex; flex-direction: column; min-height: 430px; }
-  .panel-head {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 10px 14px 6px;
-  }
-  .panel-title { font-weight: 600; font-size: 13.5px; }
-  .ast-sm { color: var(--coral); margin-right: 4px; }
-  .panel-icons { color: #5b626b; font-size: 12px; letter-spacing: 2px; }
-  .tab-row { display: flex; align-items: center; gap: 6px; padding: 2px 14px 10px; }
-  .tab-pill {
-    font-family: var(--mono); font-size: 11px; color: var(--muted);
-    border: 1px solid var(--line); border-radius: 6px;
-    padding: 1px 8px;
-  }
-  .tab-pill.active { border-color: var(--blue); color: var(--text); }
-  .tab-name { font-size: 12px; font-style: italic; color: var(--muted); margin-left: 6px; }
-  .greeting { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 28px 16px; }
-  .ast-big { color: var(--coral); font-size: 44px; line-height: 1; }
-  .greet-text { font-family: Georgia, "Times New Roman", serif; font-size: 19px; color: #cfccc6; }
-  .composer {
-    margin: 0 14px 14px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: #151a22;
-    padding: 9px 12px 10px;
-  }
-  .composer-row { display: flex; align-items: center; gap: 8px; }
-  .composer-row.top { margin-bottom: 8px; }
-  .chip {
-    font-size: 10.5px; color: var(--muted);
-    border: 1px solid var(--line); border-radius: 99px;
-    padding: 2px 10px;
-  }
-  .chip.mode { color: var(--amber); border-color: #4a3d1e; font-weight: 700; }
-  .chip.mode span { color: var(--muted); font-weight: 400; }
-  .model-label { margin-left: auto; font-size: 11.5px; color: var(--muted); font-weight: 600; }
-  .composer-ph { color: #5b626b; font-size: 13px; padding: 2px 2px 12px; }
-  .composer-row.bottom { font-size: 11.5px; color: var(--muted); }
-  .ctl b { color: var(--text); font-weight: 600; }
-  .ctl.plus { border: 1px solid var(--line); border-radius: 5px; padding: 0 6px; }
-  .send {
-    margin-left: auto;
-    width: 26px; height: 26px; border-radius: 50%;
-    background: var(--coral); color: #16110e;
-    display: inline-flex; align-items: center; justify-content: center;
-    font-size: 12px;
-  }
-
-  /* ---------- terminal mock ---------- */
-  .term {
-    background: #0b0d10;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    font-family: var(--mono);
-    font-size: 12px;
-    line-height: 1.75;
-    padding: 16px 18px;
-    box-shadow: 0 18px 50px rgba(0,0,0,0.45);
-    overflow-x: auto;
-  }
-  .term .c { color: #5b626b; }
-  .term .m { color: var(--blue); }
-  .term .p { color: var(--text); }
-  .term .s { color: var(--mint); }
-  .term .badge-row { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
-
-  /* ---------- LED matrix ---------- */
-  .led-scene { text-align: center; max-width: 100%; }
-  .led-frame {
-    display: inline-block;
-    background: #1a1106;
-    border: 3px solid #3a2f1d;
-    border-radius: 14px;
-    padding: 14px 16px;
-    box-shadow: 0 18px 50px rgba(0,0,0,0.55);
-    max-width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-  #led { display: block; image-rendering: pixelated; }
-  .led-state {
-    margin-top: 12px;
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--muted);
-  }
-  .led-state b { color: var(--coral); }
-
-  /* ---------- office mock ---------- */
-  .office-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .file-card {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 12px;
-  }
-  .file-card .ext { font-family: var(--mono); font-size: 11px; margin-bottom: 8px; display: block; }
-  .ext.docx { color: var(--blue); } .ext.pptx { color: var(--coral); } .ext.xlsx { color: var(--mint); }
-  .doc-line { height: 5px; border-radius: 3px; background: #2b313a; margin-bottom: 6px; }
-  .doc-line.short { width: 60%; }
-  .slide {
-    background: #11141a; border: 1px solid var(--line); border-radius: 6px;
-    aspect-ratio: 16/9; padding: 8px; display: flex; flex-direction: column; gap: 5px;
-  }
-  .slide .t { height: 7px; width: 70%; background: var(--coral); opacity: 0.7; border-radius: 3px; }
-  .slide .l { height: 4px; width: 90%; background: #2b313a; border-radius: 2px; }
-  .sheet { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
-  .cell { background: #11141a; border: 1px solid #232831; height: 14px; }
-  .cell.hl { background: rgba(95, 212, 167, 0.18); }
-  @media (max-width: 800px) { .office-grid { grid-template-columns: repeat(3, 1fr); } }
-
-  /* ---------- interactivity ---------- */
-  .hide { display: none !important; }
-  .link-label { position: relative; }
-  .flow-dot {
-    position: absolute; left: 50%; top: 2px;
-    width: 5px; height: 5px; margin-left: -2.5px;
-    border-radius: 50%; background: var(--coral); opacity: 0;
-    animation: flow 2.2s linear infinite;
-  }
-  @keyframes flow {
-    0% { top: 2px; opacity: 0; }
-    15% { opacity: 0.9; }
-    80% { opacity: 0.9; }
-    100% { top: calc(100% - 6px); opacity: 0; }
-  }
-  .led-chips { margin-top: 10px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
-  .led-chip {
-    font-family: var(--mono); font-size: 11px;
-    color: var(--muted); background: none;
-    border: 1px solid var(--line); border-radius: 99px;
-    padding: 3px 12px; cursor: pointer;
-  }
-  .led-chip:hover { border-color: var(--coral); color: var(--text); }
-  .led-chip.active { border-color: var(--coral); color: var(--coral); }
-  .repo-meta { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-left: 12px; white-space: nowrap; }
-  .repo-meta .star { color: var(--amber); }
-  .bubble.appear { animation: rise 0.3s ease; }
-  @keyframes rise { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
-  .type-caret::after { content: "▍"; color: #5b626b; animation: blink 1.1s infinite; }
-
-  /* office cards build themselves */
-  .doc-line, .slide .t, .slide .l {
-    transform-origin: left center;
-    animation: write 6s ease infinite backwards;
-  }
-  @keyframes write {
-    0% { transform: scaleX(0); }
-    8% { transform: scaleX(1); }
-    88% { transform: scaleX(1); }
-    96%, 100% { transform: scaleX(0); }
-  }
-  .doc-line:nth-child(2) { animation-delay: 0.1s; }
-  .doc-line:nth-child(3) { animation-delay: 0.55s; }
-  .doc-line:nth-child(4) { animation-delay: 1.0s; }
-  .doc-line:nth-child(5) { animation-delay: 1.45s; }
-  .doc-line:nth-child(6) { animation-delay: 1.9s; }
-  .doc-line:nth-child(7) { animation-delay: 2.35s; }
-  .slide .t { animation-delay: 0.3s; }
-  .slide .l:nth-child(2) { animation-delay: 0.9s; }
-  .slide .l:nth-child(3) { animation-delay: 1.5s; }
-  .slide .l:nth-child(4) { animation-delay: 2.1s; }
-  .cell { animation: sweep 4.8s linear infinite; }
-  .cell.hl { animation-name: sweep-hl; }
-  @keyframes sweep {
-    0%, 100% { background: #11141a; }
-    4% { background: rgba(95, 212, 167, 0.28); }
-    9% { background: #11141a; }
-  }
-  @keyframes sweep-hl {
-    0%, 100% { background: rgba(95, 212, 167, 0.18); }
-    4% { background: rgba(95, 212, 167, 0.55); }
-    9% { background: rgba(95, 212, 167, 0.18); }
-  }
-  .sheet .cell:nth-child(1) { animation-delay: 0s; }
-  .sheet .cell:nth-child(2) { animation-delay: 0.12s; }
-  .sheet .cell:nth-child(3) { animation-delay: 0.24s; }
-  .sheet .cell:nth-child(4) { animation-delay: 0.36s; }
-  .sheet .cell:nth-child(5) { animation-delay: 0.48s; }
-  .sheet .cell:nth-child(6) { animation-delay: 0.6s; }
-  .sheet .cell:nth-child(7) { animation-delay: 0.72s; }
-  .sheet .cell:nth-child(8) { animation-delay: 0.84s; }
-  .sheet .cell:nth-child(9) { animation-delay: 0.96s; }
-  .sheet .cell:nth-child(10) { animation-delay: 1.08s; }
-  .sheet .cell:nth-child(11) { animation-delay: 1.2s; }
-  .sheet .cell:nth-child(12) { animation-delay: 1.32s; }
-  .sheet .cell:nth-child(13) { animation-delay: 1.44s; }
-  .sheet .cell:nth-child(14) { animation-delay: 1.56s; }
-  .sheet .cell:nth-child(15) { animation-delay: 1.68s; }
-  .sheet .cell:nth-child(16) { animation-delay: 1.8s; }
-
-  @media (max-width: 800px) { .flow-dot { display: none; } }
-  @media (prefers-reduced-motion: reduce) {
-    .flow-dot { display: none; }
-    .ring-anim { transition: none; }
-    .bubble.appear { animation: none; }
-    .doc-line, .slide .t, .slide .l, .cell { animation: none; }
+  .entry .go { font-size: 14px; font-weight: 600; }
+  .entry.claude .go { color: var(--coral); }
+  .entry.finance .go { color: var(--mint); }
+  .entry:hover .go .arrow { transform: translateX(4px); }
+  .go .arrow { display: inline-block; transition: transform 0.2s ease; }
+  @media (max-width: 700px) {
+    header { padding: 64px 0 32px; }
+    .entry-grid { grid-template-columns: 1fr; }
   }
 
   footer {
     border-top: 1px solid var(--line);
-    padding: 36px 0 56px;
+    padding: 28px 0 48px;
     color: var(--muted);
     font-size: 14px;
   }
@@ -399,533 +115,68 @@
 <body>
 
 <header class="wrap">
-  <div class="kicker">Henry Ortega · Project Portfolio</div>
-  <h1>Tools I built around <span class="accent">Claude Code</span></h1>
+  <div class="kicker">Henry Ortega</div>
+  <h1>Hi, I'm <span class="accent">Henry</span>.</h1>
   <p class="lede">
-    An ecosystem of self-built clients and daemons that put one AI coding agent on every
-    surface I use: an Obsidian plugin, an Apple Watch app, a hardware status display,
-    and the Mac-side infrastructure that ties them together. All open source.
+    I am curious about the world and every domain of knowledge it offers. This is
+    my site showcasing my interests; enjoy.
+  </p>
+  <p class="lede" style="margin-top:14px">
+    I'm an MBA candidate in Finance at the Daniels College of Business. My whole
+    workflow runs through an Obsidian second brain with <strong>Claude Code as the
+    agent that operates it</strong>, and that setup has pulled me into building real
+    software: clients, daemons, and hardware around one AI coding agent. The other
+    half of my work is what the degree is for: statistics and optimization on real
+    financial data, ending in decisions rather than dashboards.
   </p>
   <div class="hero-links">
-    <a class="btn primary" href="https://github.com/HenryOrtega9">GitHub: HenryOrtega9</a>
-    <a class="btn" href="#ecosystem">How it fits together</a>
-    <a class="btn" href="finance.html">Finance projects →</a>
-  </div>
-  <div class="story">
-    <h3>Where this started</h3>
-    <p>
-      My entire life runs through an <strong>Obsidian vault</strong>: CFA study plans,
-      MBA coursework, training logs, financial models, equity research. It works as a
-      second brain, and <strong>Claude Code is the agent that operates it</strong>:
-      retrieving context across hundreds of notes, auditing the vault's structure,
-      drafting and filing new material, and remembering things between sessions.
-    </p>
-    <p>
-      Once an AI agent effectively lived in my notes, every project here followed from
-      the same question: <strong>where else do I want to reach it?</strong> Inside
-      Obsidian as a first-class chat panel. From my wrist mid-run. As a glance across
-      the desk while it works. In the Office files sitting between the notes. Each
-      tool below is one answer, and they all share the same Mac, the same vault, and
-      the same agent.
-    </p>
+    <a class="btn" href="https://github.com/HenryOrtega9">GitHub: HenryOrtega9</a>
   </div>
 </header>
 
-<section id="ecosystem" class="wrap diagram">
-  <div class="sec-head"><span class="num">00</span><h2>The ecosystem</h2></div>
-  <p class="copy lede" style="font-size:15px; margin-bottom:20px;">
-    Everything routes through one Mac running Claude Code. Each surface speaks the
-    protocol that fits it best.
-  </p>
-  <div class="diagram-grid">
-    <div>
-      <div class="node"><b>Obsidian plugin</b><span>chat UI in the vault</span></div>
-      <div class="link-label">stream-json over stdio<span class="flow-dot"></span></div>
-    </div>
-    <div>
-      <div class="node"><b>Apple Watch app</b><span>chat, sessions, usage rings</span></div>
-      <div class="link-label">HTTP over Tailscale, via bridge daemon<span class="flow-dot" style="animation-delay:0.7s"></span></div>
-    </div>
-    <div>
-      <div class="node"><b>TC001 LED matrix</b><span>physical status light</span></div>
-      <div class="link-label">AWTRIX HTTP API, via launchd daemon<span class="flow-dot" style="animation-delay:1.4s"></span></div>
-    </div>
-  </div>
-  <div class="hub">
-    <b>Claude Code CLI on the Mac</b>
-    <span>subprocesses, a PTY-held interactive session, and a state emitter</span>
-  </div>
-</section>
-
-<section class="wrap">
-  <div class="sec-head" data-repo="claude-cli-chat">
-    <span class="num">01</span><h2>claude-cli-chat</h2>
-    <a class="repo-link" href="https://github.com/HenryOrtega9/claude-cli-chat">claude-cli-chat →</a>
-  </div>
-  <div class="tags">
-    <span class="tag">TypeScript</span><span class="tag">Obsidian API</span>
-    <span class="tag">stream-json</span><span class="tag">subprocess orchestration</span>
-  </div>
-  <div class="cols">
-    <div class="copy">
+<main class="entries wrap">
+  <div class="entry-grid">
+    <a class="entry claude" href="claude.html">
+      <span class="icon">✱</span>
+      <h2>Tools I built around Claude Code</h2>
       <p>
-        An Obsidian plugin that turns the Claude Code CLI into a native chat UI inside
-        my knowledge vault. Each tab spawns its own CLI subprocess and renders the
-        line-delimited JSON event stream as bubbles, tool rows, and file diffs.
+        An ecosystem that puts one AI coding agent on every surface I use: an
+        Obsidian chat plugin speaking the CLI's wire protocol, an Apple Watch app
+        with usage complications, a PTY bridge daemon over Tailscale, a desk LED
+        matrix mirroring the agent's live state, and an Office file viewer.
+        <strong>All open source, all mockups hand-built.</strong>
       </p>
-      <ul>
-        <li><strong>Built against the wire protocol.</strong> The plugin is a
-        programmatic client over <code style="font-family:var(--mono);font-size:12px">claude --output-format stream-json</code>,
-        with a typed parser and a documented list of protocol gotchas found the hard way.</li>
-        <li><strong>Remote Control mode</strong> drives a full interactive session
-        through a Python PTY proxy.</li>
-        <li><strong>Per-vault MCP management</strong>, file pins for context, a model
-        and effort picker, and auto-titled tabs.</li>
-      </ul>
-    </div>
-    <div class="visual">
-      <div class="app-window obsidian-panel">
-        <div class="panel-head">
-          <span class="panel-title"><span class="ast-sm">✱</span> Claude</span>
-          <span class="panel-icons">⊞ &nbsp;✎ &nbsp;⧉ &nbsp;⏱</span>
-        </div>
-        <div class="tab-row">
-          <span class="tab-pill active">1</span>
-          <span class="tab-pill">+</span>
-          <span class="tab-name">New chat</span>
-        </div>
-        <div class="greeting">
-          <div class="ast-big">✱</div>
-          <div class="greet-text">Happy Thursday, Henry Ortega</div>
-        </div>
-        <div class="composer">
-          <div class="composer-row top">
-            <span class="chip mode">AUTO <span>Mode</span></span>
-            <span class="chip">Incognito</span>
-            <span class="model-label">Fable 5 1M</span>
-          </div>
-          <div class="composer-ph" id="composer-ph">How can I help you today?</div>
-          <div class="composer-row bottom">
-            <span class="ctl">Effort <b>High</b></span>
-            <span class="ctl">MCP <b>2</b></span>
-            <span class="ctl">Agents <b>0</b></span>
-            <span class="ctl plus">+</span>
-            <span class="send">➤</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+      <span class="chips">
+        <span class="chip">TypeScript</span><span class="chip">Swift · watchOS</span>
+        <span class="chip">Python</span><span class="chip">5 projects</span>
+      </span>
+      <span class="go">Enter the ecosystem <span class="arrow">→</span></span>
+    </a>
 
-<section class="wrap">
-  <div class="sec-head" data-repo="ask-claude-watch">
-    <span class="num">02</span><h2>AskClaude</h2>
-    <a class="repo-link" href="https://github.com/HenryOrtega9/ask-claude-watch">ask-claude-watch →</a>
-  </div>
-  <div class="tags">
-    <span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">watchOS</span>
-    <span class="tag">WidgetKit</span><span class="tag">background URLSession</span>
-  </div>
-  <div class="cols flip">
-    <div class="copy">
+    <a class="entry finance" href="finance.html">
+      <span class="icon">$</span>
+      <h2>Finance projects</h2>
       <p>
-        A standalone Apple Watch app for talking to Claude Code from the wrist.
-        Dictate a question, get an answer with full conversation context, switch
-        models and reasoning effort from a Settings picker.
+        Analytics case studies on real financial data from my MBA and independent
+        work. First entry: a credit-risk study of <strong>2,479 U.S. banks</strong>
+        built from FDIC call reports, ending in a loan-mix reallocation that cuts
+        expected problem assets <strong>$387M at zero cost to yield</strong>.
       </p>
-      <ul>
-        <li><strong>Done notifications.</strong> Lowering the wrist mid-turn arms a
-        background URLSession long-poll; when the turn finishes, watchOS wakes the app
-        and a local notification delivers the reply. No APNs, no server push.</li>
-        <li><strong>Sessions tab.</strong> Lists every live Claude session on the Mac
-        and can send input into tmux-hosted ones.</li>
-        <li><strong>Complications.</strong> Activity-style dual rings render plan-limit
-        usage on the watch face, refreshed inside the WidgetKit budget.</li>
-        <li><strong>Hardened by a multi-agent review</strong>: 21 agents swept the
-        codebase, 10 confirmed bugs fixed, 4 false positives rejected by adversarial
-        verification.</li>
-      </ul>
-    </div>
-    <div class="visual watch-scene">
-      <div class="watch">
-        <div class="face">
-          <div class="title">AskClaude</div>
-          <div class="bubble user" id="w-user">What did I plan for CFA week 3?</div>
-          <div class="bubble bot" id="w-bot"><span id="w-text">Week 3 starts Financial Statement Analysis: 48 hours scheduled across…</span><span class="ptag" id="w-ptag">partial</span></div>
-          <div class="thinking" id="w-think">thinking <i>·</i><i>·</i><i>·</i></div>
-        </div>
-      </div>
-      <div class="comp-card">
-        <svg width="120" height="120" viewBox="0 0 120 120">
-          <circle cx="60" cy="60" r="50" fill="none" stroke="#2a2e35" stroke-width="9"/>
-          <circle id="ring-outer" class="ring-anim" cx="60" cy="60" r="50" fill="none" stroke="#e8704a" stroke-width="9"
-                  stroke-linecap="round" stroke-dasharray="314.2" stroke-dashoffset="314.2" transform="rotate(-90 60 60)"/>
-          <circle cx="60" cy="60" r="36" fill="none" stroke="#2a2e35" stroke-width="9"/>
-          <circle id="ring-inner" class="ring-anim" cx="60" cy="60" r="36" fill="none" stroke="#5fd4a7" stroke-width="9"
-                  stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2" transform="rotate(-90 60 60)"/>
-          <text x="60" y="69" text-anchor="middle" fill="#e8704a" font-size="26" font-weight="700">✱</text>
-        </svg>
-        <span>usage complication<br>outer 5-hour · inner 7-day</span>
-      </div>
-    </div>
+      <span class="chips">
+        <span class="chip">Python</span><span class="chip">FDIC data</span>
+        <span class="chip">regression</span><span class="chip">optimization</span>
+      </span>
+      <span class="go">Browse the case studies <span class="arrow">→</span></span>
+    </a>
   </div>
-</section>
-
-<section class="wrap">
-  <div class="sec-head">
-    <span class="num">03</span><h2>watch-bridge</h2>
-    <a class="repo-link" href="https://github.com/HenryOrtega9/claude-cli-chat/tree/main/scripts/watch-bridge">claude-cli-chat/scripts →</a>
-  </div>
-  <div class="tags">
-    <span class="tag">Python (stdlib only)</span><span class="tag">PTY</span>
-    <span class="tag">launchd</span><span class="tag">Tailscale</span><span class="tag">OAuth</span>
-  </div>
-  <div class="cols">
-    <div class="copy">
-      <p>
-        The Mac-side daemon behind the watch app. It holds one interactive
-        Claude session on a pseudo-terminal, parses the TUI, and exposes the session
-        as a clean bearer-authed HTTP API bound only to the Tailscale interface.
-      </p>
-      <ul>
-        <li><strong>Drives a terminal UI programmatically</strong>: auto-accepts trust
-        and permission dialogs, replays sticky model choices into respawned sessions,
-        and guards against swallowed keystrokes with timed nudges.</li>
-        <li><strong>Turn lifecycle engine</strong> with a reply budget: long turns
-        return 202 partials the client can poll, and a long-poll endpoint backs the
-        watch's background notifications.</li>
-        <li><strong>Session directory</strong> discovers every live Claude process on
-        the machine and maps each one to its transcript.</li>
-      </ul>
-    </div>
-    <div class="visual">
-      <div class="term">
-        <div><span class="c"># bearer-authed API, Tailscale-only bind</span></div>
-        <div><span class="m">POST</span> <span class="p">/chat</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="c">one turn · 202 partial on budget</span></div>
-        <div><span class="m">GET</span>&nbsp; <span class="p">/wait</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="c">long-poll until the turn completes</span></div>
-        <div><span class="m">GET</span>&nbsp; <span class="p">/sessions</span>&nbsp;<span class="c">every live claude on this Mac</span></div>
-        <div><span class="m">POST</span> <span class="p">/command</span>&nbsp;<span class="c">/model · /effort, session-scoped</span></div>
-        <div><span class="m">GET</span>&nbsp; <span class="p">/usage</span>&nbsp;&nbsp;&nbsp;<span class="c">OAuth proxy for plan limits</span></div>
-        <div style="margin-top:8px"><span class="s">$ launchctl kickstart -k gui/501/…watch-bridge</span></div>
-        <div class="badge-row">
-          <span class="pill">zero dependencies</span>
-          <span class="pill">single file</span>
-          <span class="pill">survives reboots</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="wrap">
-  <div class="sec-head">
-    <span class="num">04</span><h2>TC001 status display</h2>
-    <a class="repo-link" href="https://github.com/HenryOrtega9/claude-cli-chat/tree/main/scripts">claude-cli-chat/scripts →</a>
-  </div>
-  <div class="tags">
-    <span class="tag">Python</span><span class="tag">AWTRIX 3</span>
-    <span class="tag">32×8 RGB matrix</span><span class="tag">pixel animation</span>
-  </div>
-  <div class="cols flip">
-    <div class="copy">
-      <p>
-        A physical status light for Claude Code: an Ulanzi TC001 LED matrix on my desk
-        mirrors the agent's live state. A glance tells me whether it is thinking,
-        running tools, waiting for approval, or done, without switching windows.
-      </p>
-      <ul>
-        <li><strong>Hand-drawn pixel animations</strong> per state, pushed at 300 ms
-        intervals by a launchd daemon polling the plugin's state emitter.</li>
-        <li><strong>Frames are run-length compressed</strong> into rectangle draw calls,
-        because the firmware rejects payloads past roughly 100 draw items.</li>
-        <li><strong>The animation shown here is the device's actual frame data</strong>,
-        exported from the animator's renderers and replayed at its real 300 ms push
-        cadence: thinking verbs, the ready scanner, the permission alert, the DONE!
-        celebration hop, and the idle crab walk with its sleep pause. Click a
-        state chip under the bezel to drive the display yourself.</li>
-      </ul>
-    </div>
-    <div class="visual led-scene">
-      <div class="led-frame">
-        <canvas id="led" width="512" height="128"></canvas>
-      </div>
-      <div class="led-state">state: <b id="led-label">thinking</b></div>
-      <div class="led-chips" id="led-chips"></div>
-    </div>
-  </div>
-</section>
-
-<section class="wrap">
-  <div class="sec-head" data-repo="obsidian-msoffice-viewer">
-    <span class="num">05</span><h2>Microsoft Office Viewer</h2>
-    <a class="repo-link" href="https://github.com/HenryOrtega9/obsidian-msoffice-viewer">obsidian-msoffice-viewer →</a>
-  </div>
-  <div class="tags">
-    <span class="tag">TypeScript</span><span class="tag">PDF.js</span>
-    <span class="tag">ExcelJS</span><span class="tag">LibreOffice headless</span>
-  </div>
-  <div class="cols">
-    <div class="copy">
-      <p>
-        An Obsidian plugin that renders Word, PowerPoint, and Excel files read-only
-        inside the vault, so coursework and financial models stay browsable next to
-        the notes that reference them.
-      </p>
-      <ul>
-        <li><strong>Three rendering pipelines</strong>: docx-preview for Word,
-        a headless LibreOffice-to-PDF conversion drawn with PDF.js for PowerPoint,
-        and an ExcelJS grid with frozen panes and merged cells for Excel.</li>
-        <li><strong>Claude-driven file creation</strong>: a modal shells out to the
-        Claude Code CLI to generate new Office files straight into the vault.</li>
-        <li>Native-app handoff for the cases where read-only is not enough.</li>
-      </ul>
-    </div>
-    <div class="visual office-grid">
-      <div class="file-card">
-        <span class="ext docx">.docx</span>
-        <div class="doc-line" style="width:80%"></div>
-        <div class="doc-line"></div>
-        <div class="doc-line"></div>
-        <div class="doc-line short"></div>
-        <div class="doc-line"></div>
-        <div class="doc-line" style="width:72%"></div>
-      </div>
-      <div class="file-card">
-        <span class="ext pptx">.pptx</span>
-        <div class="slide">
-          <div class="t"></div>
-          <div class="l"></div>
-          <div class="l" style="width:75%"></div>
-          <div class="l" style="width:60%"></div>
-        </div>
-      </div>
-      <div class="file-card">
-        <span class="ext xlsx">.xlsx</span>
-        <div class="sheet">
-          <div class="cell hl"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
-          <div class="cell"></div><div class="cell hl"></div><div class="cell"></div><div class="cell"></div>
-          <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell hl"></div>
-          <div class="cell"></div><div class="cell"></div><div class="cell hl"></div><div class="cell"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="wrap">
-  <div class="sec-head">
-    <span class="num">06</span><h2>Finance projects</h2>
-    <a class="repo-link" href="finance.html">finance.html →</a>
-  </div>
-  <div class="tags">
-    <span class="tag">Python</span><span class="tag">FDIC data</span>
-    <span class="tag">regression</span><span class="tag">optimization</span>
-  </div>
-  <div class="copy" style="max-width:720px">
-    <p>
-      The other half of the portfolio: analytics case studies on real financial data,
-      from my MBA and independent work. First entry: a credit-risk study of
-      <strong>2,479 U.S. banks</strong> built from FDIC call reports, ending in a
-      loan-mix reallocation that cuts expected problem assets
-      <strong>$387M at zero cost to yield</strong>.
-    </p>
-    <p><a class="btn" href="finance.html">Browse finance projects →</a></p>
-  </div>
-</section>
+</main>
 
 <footer>
   <div class="wrap">
     Henry Ortega · MBA candidate (Finance), Daniels College of Business ·
     <a href="https://github.com/HenryOrtega9">github.com/HenryOrtega9</a>
-    <br>All mockups on this page are hand-built HTML, CSS, and canvas. No screenshots, no stock art.
   </div>
 </footer>
-
-<script>
-/* ---- LED matrix: the device's ACTUAL frames, exported from animator.py ---- */
-(function () {
-  const DATA = {"palette":{"a":"#DD7755","b":"#885533","c":"#111111","d":"#CC7755","e":"#44AADD","f":"#BB6655","g":"#663333","h":"#442222","i":"#774433","j":"#CC6655","k":"#663322","l":"#BB6644","m":"#995533","n":"#553322","o":"#AA5544","p":"#FFEEEE","q":"#776666","r":"#333322","s":"#554411","t":"#221111","u":"#EEBB33","v":"#884433","w":"#BB8833","x":"#331111","y":"#FFBB33","z":"#332211","A":"#664411","B":"#664433","C":"#BB9933","D":"#442211","E":"#BB8822","F":"#77CC88","G":"#224466","H":"#4499CC","I":"#3377AA","J":"#113344","K":"#225577","L":"#001111","M":"#224455","N":"#3388BB","O":"#337799","P":"#112233","Q":"#3388AA","R":"#336688","S":"#112222","T":"#555544","U":"#BBBBAA","V":"#6677BB","W":"#888877","X":"#333333","Y":"#888888","Z":"#666655","0":"#666666","1":"#DDDDCC","2":"#999988","3":"#AAAA99","4":"#777766","5":"#777777","6":"#CCBBBB","7":"#555555","8":"#444444","9":"#AAAAAA","!":"#CCCCBB","@":"#BBAAAA","#":"#998888","$":"#443333","%":"#999999","^":"#BBAA66","&":"#222211","*":"#887744","(":"#998855",")":"#AA8855","[":"#776644","]":"#554422","{":"#FFDD88","}":"#443322","<":"#EECC77",">":"#DDBB77","?":"#333311","/":"#AA9955",";":"#665555",":":"#887777",",":"#444433","~":"#886644"},"states":{"thinking":["..aaaaaaaaa.b...................|..acaaaaaca.....................|aaaaaaaaaaaaa...................|aaaaaaaaaaaaa...................|..aaaaaaaaa.....................|..aaaaaaaaa.....................|..a.a...a.a.....................|..a.a...a.a.....................","..aaaaaaaaa.d...................|..acaaaaaca................ee..e|aaaaaaaaaaaaa..............e.e.e|aaaaaaaaaaaaa..............ee..e|..aaaaaaaaa................e...e|..aaaaaaaaa................e...e|..a.a...a.a.....................|..a.a...a.a.....................","..aaaaaaaaa.f...................|..acaaaaaca...........ee..eee.e.|aaaaaaaaaaaaa.........e.e.e.e.ee|aaaaaaaaaaaaa.........ee..e.e.ee|..aaaaaaaaa...........e...e.e.e.|..aaaaaaaaa...........e...eee.e.|..a.a...a.a.....................|..a.a...a.a.....................","..aaaaaaaaa.g...................|..acaaaaacaaa....ee..eee.e.e.ee.|aaaaaaaaaaaaa....e.e.e.e.eee.e.e|aaaaaaaaaaa......ee..e.e.eee.e.e|..aaaaaaaaa......e...e.e.e.e.e.e|..aaaaaaaaa......e...eee.e.e.ee.|..a.a...a.a.....................|..a.a...a.a.....................","..aaaaaaaaa.h...................|..acaaaaacaaa...eee.e.e.ee..eee.|aaaaaaaaaaaaa.e.e.e.eee.e.e.e...|aaaaaaaaaaa.....e.e.eee.e.e.ee..|..aaaaaaaaa.....e.e.e.e.e.e.e...|..aaaaaaaaa.....eee.e.e.ee..eee.|..a.a...a.a.....................|..a.a...a.a.....................","..aaaaaaaaa.i...................|..acaaaaacaaa..e.e.ee..eee.ee..e|aaaaaaaaaaaaa..eee.e.e.e...e.e..|aaaaaaaaaaa....eee.e.e.ee..ee...|..aaaaaaaaa....e.e.e.e.e...e.e..|..aaaaaaaaa....e.e.ee..eee.e.e.e|..a.a...a.a.....................|..a.a...a.a.....................","..aaaaaaaaa.j...................|..acaaaaaca...ee..eee.ee..eee.e.|aaaaaaaaaaaaa.e.e.e...e.e..e..ee|aaaaaaaaaaaaa.e.e.ee..ee...e..ee|..aaaaaaaaa...e.e.e...e.e..e..e.|..aaaaaaaaa...ee..eee.e.e.eee.e.|..a.a...a.a.....................|..a.a...a.a.....................","..aaaaaaaaa.d...................|..acaaaaaca...ee.ee..eee.e.e..ee|aaaaaaaaaaaaa....e.e..e..eee.e..|aaaaaaaaaaaaa.e..ee...e..eee.e.e|..aaaaaaaaa......e.e..e..e.e.e.e|..aaaaaaaaa...ee.e.e.eee.e.e..ee|..a.a...a.a.....................|..a.a...a.a.....................","..aaaaaaaaa.i...................|..acaaaaaca.....eee.e.e..ee.....|aaaaaaaaaaaaa.e..e..eee.e.......|aaaaaaaaaaaaa....e..eee.e.e.....|..aaaaaaaaa...e..e..e.e.e.e.....|..aaaaaaaaa...e.eee.e.e..ee.e.e.|..a.a...a.a.....................|..a.a...a.a.....................","..aaaaaaaaa.h...................|..acaaaaaca...e.e..ee...........|aaaaaaaaaaaaa.eee.e.............|aaaaaaaaaaaaa.eee.e.e...........|..aaaaaaaaa...e.e.e.e...........|..aaaaaaaaa...e.e..ee.e.e.e.....|..a.a...a.a.....................|..a.a...a.a.....................","..aaaaaaaaa.k...................|..acaaaaaca...ee................|aaaaaaaaaaaaa...................|aaaaaaaaaaaaa..e................|..aaaaaaaaa....e................|..aaaaaaaaa...ee.e.e.e..........|..a.a...a.a.....................|..a.a...a.a.....................","..aaaaaaaaa.l...................|..acaaaaacaaa...................|aaaaaaaaaaaaa...................|aaaaaaaaaaa.....................|..aaaaaaaaa.....................|..aaaaaaaaa...e.e...............|..a.a...a.a.....................|..a.a...a.a.....................","..aaaaaaaaa.a...................|..acaaaaacaaa.................ee|aaaaaaaaaaaaa.................e.|aaaaaaaaaaa...................e.|..aaaaaaaaa...................e.|..aaaaaaaaa...................ee|..a.a...a.a.....................|..a.a...a.a.....................","..aaaaaaaaa.m...................|..acaaaaacaaa............eee.ee.|aaaaaaaaaaaaa............e...e.e|aaaaaaaaaaa..............e...ee.|..aaaaaaaaa..............e...e.e|..aaaaaaaaa..............eee.e.e|..a.a...a.a.....................|..a.a...a.a.....................","..aaaaaaaaa.h...................|..acaaaaacaaa.......eee.ee..e.e.|aaaaaaaaaaaaa.......e...e.e.e.e.|aaaaaaaaaaa.........e...ee..e.e.|..aaaaaaaaa.........e...e.e.e.e.|..aaaaaaaaa.........eee.e.e.eee.|..a.a...a.a.....................|..a.a...a.a.....................","..aaaaaaaaa.n...................|..acaaaaaca....eee.ee..e.e.e.e.e|aaaaaaaaaaaaa..e...e.e.e.e.eee.e|aaaaaaaaaaaaa..e...ee..e.e.eee.e|..aaaaaaaaa....e...e.e.e.e.e.e.e|..aaaaaaaaa....eee.e.e.eee.e.e.e|..a.a...a.a.....................|..a.a...a.a.....................","..aaaaaaaaa.o...................|..acaaaaaca...ee..e.e.e.e.eee.e.|aaaaaaaaaaaaa.e.e.e.e.eee.e...e.|aaaaaaaaaaaaa.ee..e.e.eee.e...ee|..aaaaaaaaa...e.e.e.e.e.e.e...e.|..aaaaaaaaa...e.e.eee.e.e.eee.e.|..a.a...a.a.....................|..a.a...a.a.....................","..aaaaaaaaa.a...................|..acaaaaaca....e.e.e.eee.e.e.eee|aaaaaaaaaaaaa..e.eee.e...e.e..e.|aaaaaaaaaaaaa..e.eee.e...eee..e.|..aaaaaaaaa....e.e.e.e...e.e..e.|..aaaaaaaaa...ee.e.e.eee.e.e.eee|..a.a...a.a.....................|..a.a...a.a.....................","..aaaaaaaaa.o...................|..acaaaaaca...e.eee.e.e.eee.e.e.|aaaaaaaaaaaaa.e.e...e.e..e..eee.|aaaaaaaaaaaaa.e.e...eee..e..eee.|..aaaaaaaaa...e.e...e.e..e..e.e.|..aaaaaaaaa...e.eee.e.e.eee.e.e.|..a.a...a.a.....................|..a.a...a.a.....................","..aaaaaaaaa.n...................|..acaaaaaca....e.e.eee.e.e..ee..|aaaaaaaaaaaaa..e.e..e..eee.e....|aaaaaaaaaaaaa..eee..e..eee.e.e..|..aaaaaaaaa....e.e..e..e.e.e.e..|..aaaaaaaaa....e.e.eee.e.e..ee.e|..a.a...a.a.....................|..a.a...a.a.....................","..aaaaaaaaa.h...................|..acaaaaacaaa.eee.e.e..ee.......|aaaaaaaaaaaaa..e..eee.e.........|aaaaaaaaaaa....e..eee.e.e.......|..aaaaaaaaa....e..e.e.e.e.......|..aaaaaaaaa...eee.e.e..ee.e.e.e.|..a.a...a.a.....................|..a.a...a.a.....................","..aaaaaaaaa.m...................|..acaaaaacaaa..e..ee............|aaaaaaaaaaaaa.ee.e..............|aaaaaaaaaaa...ee.e.e............|..aaaaaaaaa....e.e.e............|..aaaaaaaaa....e..ee.e.e.e......|..a.a...a.a.....................|..a.a...a.a.....................","..aaaaaaaaa.a...................|..acaaaaacaaa.e.................|aaaaaaaaaaaaa...................|aaaaaaaaaaa...e.................|..aaaaaaaaa...e.................|..aaaaaaaaa...e.e.e.e...........|..a.a...a.a.....................|..a.a...a.a.....................","..aaaaaaaaa.l...................|..acaaaaaca.....................|aaaaaaaaaaaaa...................|aaaaaaaaaaaaa...................|..aaaaaaaaa.....................|..aaaaaaaaa....e................|..a.a...a.a.....................|..a.a...a.a....................."],"ready":["............aaaaaaaaa...........|............aaaaaaaaa...........|..........aaaaaaaaaaaaa.........|..........aaaaaaaaaaaaa.........|...pqr...pqraaaaaaaaarqp...rqp..|............aaaaaaaaa...........|............a.a...a.a...........|............a.a...a.a...........","............aaaaaaaaa...........|............acaaaaaca...........|..........aaaaaaaaaaaaa.........|..........aaaaaaaaaaaaa.........|..pqr...pqr.aaaaaaaaa.rqp...rqp.|............aaaaaaaaa...........|............a.a...a.a...........|............a.a...a.a...........","............aaaaaaaaa...........|............acaaaaaca...........|..........aaaaaaaaaaaaa.........|..........aaaaaaaaaaaaa.........|.pqr...pqr..aaaaaaaaa..rqp...rqp|............aaaaaaaaa...........|............a.a...a.a...........|............a.a...a.a...........","............aaaaaaaaa...........|............acaaaaaca...........|..........aaaaaaaaaaaaa.........|..........aaaaaaaaaaaaa.........|qr...pqr....aaaaaaaaa....rqp...r|............aaaaaaaaa...........|............a.a...a.a...........|............a.a...a.a...........","............aaaaaaaaa...........|............acaaaaaca...........|..........aaaaaaaaaaaaa.........|..........aaaaaaaaaaaaa.........|r...pqr.....aaaaaaaaa.....rqp...|............aaaaaaaaa...........|............a.a...a.a...........|............a.a...a.a...........","............aaaaaaaaa...........|............acaaaaaca...........|..........aaaaaaaaaaaaa.........|..........aaaaaaaaaaaaa.........|...pqr...pqraaaaaaaaarqp...rqp..|............aaaaaaaaa...........|............a.a...a.a...........|............a.a...a.a...........","............aaaaaaaaa...........|............acaaaaaca...........|..........aaaaaaaaaaaaa.........|..........aaaaaaaaaaaaa.........|..pqr...pqr.aaaaaaaaa.rqp...rqp.|............aaaaaaaaa...........|............a.a...a.a...........|............a.a...a.a...........","............aaaaaaaaa...........|............acaaaaaca...........|..........aaaaaaaaaaaaa.........|..........aaaaaaaaaaaaa.........|.pqr...pqr..aaaaaaaaa..rqp...rqp|............aaaaaaaaa...........|............a.a...a.a...........|............a.a...a.a...........","............aaaaaaaaa...........|............acaaaaaca...........|..........aaaaaaaaaaaaa.........|..........aaaaaaaaaaaaa.........|qr...pqr....aaaaaaaaa....rqp...r|............aaaaaaaaa...........|............a.a...a.a...........|............a.a...a.a...........","............aaaaaaaaa...........|............acaaaaaca...........|..........aaaaaaaaaaaaa.........|..........aaaaaaaaaaaaa.........|r...pqr.....aaaaaaaaa.....rqp...|............aaaaaaaaa...........|............a.a...a.a...........|............a.a...a.a...........","............aaaaaaaaa...........|............acaaaaaca...........|..........aaaaaaaaaaaaa.........|..........aaaaaaaaaaaaa.........|...pqr...pqraaaaaaaaarqp...rqp..|............aaaaaaaaa...........|............a.a...a.a...........|............a.a...a.a...........","............aaaaaaaaa...........|............acaaaaaca...........|..........aaaaaaaaaaaaa.........|..........aaaaaaaaaaaaa.........|..pqr...pqr.aaaaaaaaa.rqp...rqp.|............aaaaaaaaa...........|............a.a...a.a...........|............a.a...a.a...........","............aaaaaaaaa...........|............acaaaaaca...........|..........aaaaaaaaaaaaa.........|..........aaaaaaaaaaaaa.........|.pqr...pqr..aaaaaaaaa..rqp...rqp|............aaaaaaaaa...........|............a.a...a.a...........|............a.a...a.a...........","............aaaaaaaaa...........|............acaaaaaca...........|..........aaaaaaaaaaaaa.........|..........aaaaaaaaaaaaa.........|qr...pqr....aaaaaaaaa....rqp...r|............aaaaaaaaa...........|............a.a...a.a...........|............a.a...a.a...........","............aaaaaaaaa...........|............acaaaaaca...........|..........aaaaaaaaaaaaa.........|..........aaaaaaaaaaaaa.........|r...pqr.....aaaaaaaaa.....rqp...|............aaaaaaaaa...........|............a.a...a.a...........|............a.a...a.a...........","............aaaaaaaaa...........|............acaaaaaca...........|..........aaaaaaaaaaaaa.........|..........aaaaaaaaaaaaa.........|...pqr...pqraaaaaaaaarqp...rqp..|............aaaaaaaaa...........|............a.a...a.a...........|............a.a...a.a...........","............aaaaaaaaa...........|............acaaaaaca...........|..........aaaaaaaaaaaaa.........|..........aaaaaaaaaaaaa.........|..pqr...pqr.aaaaaaaaa.rqp...rqp.|............aaaaaaaaa...........|............a.a...a.a...........|............a.a...a.a...........","............aaaaaaaaa...........|............aaaaaaaaa...........|..........aaaaaaaaaaaaa.........|..........aaaaaaaaaaaaa.........|.pqr...pqr..aaaaaaaaa..rqp...rqp|............aaaaaaaaa...........|............a.a...a.a...........|............a.a...a.a...........","............aaaaaaaaa...........|............acaaaaaca...........|..........aaaaaaaaaaaaa.........|..........aaaaaaaaaaaaa.........|qr...pqr....aaaaaaaaa....rqp...r|............aaaaaaaaa...........|............a.a...a.a...........|............a.a...a.a...........","............aaaaaaaaa...........|............acaaaaaca...........|..........aaaaaaaaaaaaa.........|..........aaaaaaaaaaaaa.........|r...pqr.....aaaaaaaaa.....rqp...|............aaaaaaaaa...........|............a.a...a.a...........|............a.a...a.a..........."],"permission":[".aaaaaaaaa......................|.acaaaaaca.........ss...........|aaaaaaaaaaaa.......ss...tni.....|aaaaaaaaaaaa.......ss...........|.aaaaaaaaa.........ss...........|.aaaaaaaaa..............tni.....|.a.a...a.a.........ss...........|.a.a...a.a.........ss...........",".aaaaaaaaa......................|.acaaaaaca.........uu...........|aaaaaaaaaaaa.......uu...ivg.....|aaaaaaaaaaaa.......uu...........|.aaaaaaaaa.........uu...........|.aaaaaaaaa..............ivg.....|.a.a...a.a.........uu...........|.a.a...a.a.........uu...........",".aaaaaaaaa......................|.acaaaaaca.........ww...........|aaaaaaaaaaaa.......ww...nxh.....|aaaaaaaaaaaa.......ww...........|.aaaaaaaaa.........ww...........|.aaaaaaaaa..............nxh.....|.a.a...a.a.........ww...........|.a.a...a.a.........ww...........",".aaaaaaaaa......................|.acaaaaaca.........ww...........|aaaaaaaaaaaa.......ww...niv.....|aaaaaaaaaaaa.......ww...........|.aaaaaaaaa.........ww...........|.aaaaaaaaa..............niv.....|.a.a...a.a.........ww...........|.a.a...a.a.........ww...........","...aaaaaaaaa....................|...acaaaaaca.......yy...........|.aaaaaaaaaaaaa.....yy...ikz.....|.aaaaaaaaaaaaa.....yy...........|...aaaaaaaaa.......yy...........|...aaaaaaaaa............ikz.....|...a.a...a.a.......yy...........|...a.a...a.a.......yy...........","...aaaaaaaaa....................|...acaaaaaca.......AA...........|.aaaaaaaaaaaaa.....AA...thi.....|.aaaaaaaaaaaaa.....AA...........|...aaaaaaaaa.......AA...........|...aaaaaaaaa............thi.....|...a.a...a.a.......AA...........|...a.a...a.a.......AA...........","...aaaaaaaaa....................|...acaaaaaca.......uu...........|.aaaaaaaaaaaaa.....uu...ivB.....|.aaaaaaaaaaaaa.....uu...........|...aaaaaaaaa.......uu...........|...aaaaaaaaa............ivB.....|...a.a...a.a.......uu...........|...a.a...a.a.......uu...........",".aaaaaaaaa......................|.acaaaaaca.........CC...........|aaaaaaaaaaaa.......CC...nzD.....|aaaaaaaaaaaa.......CC...........|.aaaaaaaaa.........CC...........|.aaaaaaaaa..............nzD.....|.a.a...a.a.........CC...........|.a.a...a.a.........CC...........",".aaaaaaaaa......................|.acaaaaaca.........EE...........|aaaaaaaaaaaa.......EE...niv.....|aaaaaaaaaaaa.......EE...........|.aaaaaaaaa.........EE...........|.aaaaaaaaa..............niv.....|.a.a...a.a.........EE...........|.a.a...a.a.........EE...........",".aaaaaaaaa......................|.acaaaaaca.........yy...........|aaaaaaaaaaaa.......yy...ikD.....|aaaaaaaaaaaa.......yy...........|.aaaaaaaaa.........yy...........|.aaaaaaaaa..............ikD.....|.a.a...a.a.........yy...........|.a.a...a.a.........yy...........","...aaaaaaaaa....................|...acaaaaaca.......AA...........|.aaaaaaaaaaaaa.....AA...thi.....|.aaaaaaaaaaaaa.....AA...........|...aaaaaaaaa.......AA...........|...aaaaaaaaa............thi.....|...a.a...a.a.......AA...........|...a.a...a.a.......AA..........."],"done":["..aaaaaaaaa.....................|..acaaaaaca.....................|aaaaaaaaaaaaa...................|aaaaaaaaaaaaa...................|..aaaaaaaaa.....................|..aaaaaaaaa.....................|..a.a...a.a.....................|..a.a...a.a.....................","..aaaaaaaaa.....................|..acaaaaaca..............FF..FFF|aaaaaaaaaaaaa............F.F.F.F|aaaaaaaaaaaaa............F.F.F.F|..aaaaaaaaa..............F.F.F.F|..aaaaaaaaa..............FF..FFF|..a.a...a.a.....................|..a.a...a.a.....................","aaacaaaaacaaa...................|aaaaaaaaaaaaa.....FF..FFF.F.F.FF|..aaaaaaaaa.......F.F.F.F.FFF.F.|..aaaaaaaaa.......F.F.F.F.FFF.FF|..aaaaaaaaa.......F.F.F.F.F.F.F.|..a.a...a.a.......FF..FFF.F.F.FF|..a.a...a.a.....................|................................","..aaaaaaaaa.....................|aaacaaaaacaaa.FF..FFF.F.F.FFF.F.|aaaaaaaaaaaaa.F.F.F.F.FFF.F...F.|..aaaaaaaaa...F.F.F.F.FFF.FF..F.|..aaaaaaaaa...F.F.F.F.F.F.F.....|..aaaaaaaaa...FF..FFF.F.F.FFF.F.|..a.a...a.a.....................|..a.a...a.a.....................","..aaaaaaaaa.....................|aaacaaaaacaaa..FFF.F.F.FFF.F....|aaaaaaaaaaaaa..F.F.FFF.F...F....|..aaaaaaaaa....F.F.FFF.FF..F....|..aaaaaaaaa....F.F.F.F.F........|..aaaaaaaaa....FFF.F.F.FFF.F....|..a.a...a.a.....................|..a.a...a.a.....................","..aaaaaaaaa.....................|..acaaaaaca...F.FFF.F...........|aaaaaaaaaaaaa.F.F...F...........|aaaaaaaaaaaaa.F.FF..F...........|..aaaaaaaaa...F.F...............|..aaaaaaaaa...F.FFF.F...........|..a.a...a.a.....................|..a.a...a.a.....................","..aaaaaaaaa.....................|..acaaaaaca.....................|aaaaaaaaaaaaa...................|aaaaaaaaaaaaa...................|..aaaaaaaaa.....................|..aaaaaaaaa.....................|..a.a...a.a.....................|..a.a...a.a.....................","..aaaaaaaaa.....................|..acaaaaaca..............FF..FFF|aaaaaaaaaaaaa............F.F.F.F|aaaaaaaaaaaaa............F.F.F.F|..aaaaaaaaa..............F.F.F.F|..aaaaaaaaa..............FF..FFF|..a.a...a.a.....................|..a.a...a.a.....................","aaacaaaaacaaa...................|aaaaaaaaaaaaa.....FF..FFF.F.F.FF|..aaaaaaaaa.......F.F.F.F.FFF.F.|..aaaaaaaaa.......F.F.F.F.FFF.FF|..aaaaaaaaa.......F.F.F.F.F.F.F.|..a.a...a.a.......FF..FFF.F.F.FF|..a.a...a.a.....................|................................","..aaaaaaaaa.....................|aaacaaaaacaaa.FF..FFF.F.F.FFF.F.|aaaaaaaaaaaaa.F.F.F.F.FFF.F...F.|..aaaaaaaaa...F.F.F.F.FFF.FF..F.|..aaaaaaaaa...F.F.F.F.F.F.F.....|..aaaaaaaaa...FF..FFF.F.F.FFF.F.|..a.a...a.a.....................|..a.a...a.a.....................","..aaaaaaaaa.....................|aaacaaaaacaaa..FFF.F.F.FFF.F....|aaaaaaaaaaaaa..F.F.FFF.F...F....|..aaaaaaaaa....F.F.FFF.FF..F....|..aaaaaaaaa....F.F.F.F.F........|..aaaaaaaaa....FFF.F.F.FFF.F....|..a.a...a.a.....................|..a.a...a.a.....................","..aaaaaaaaa.....................|..acaaaaaca...F.FFF.F...........|aaaaaaaaaaaaa.F.F...F...........|aaaaaaaaaaaaa.F.FF..F...........|..aaaaaaaaa...F.F...............|..aaaaaaaaa...F.FFF.F...........|..a.a...a.a.....................|..a.a...a.a....................."],"idle":["..........G.....................|......HHG.......................|........GGG.....................|.aaaaaH.........................|aaaaaaHHH.......................|.aaaaaa.........................|.aa..aa.........................|................................",".......IIJ......................|.........JJJ....................|.......I........................|.aaaaaaIII......................|aaaaaaaa........................|.aaaaaa.........................|.aa..aa.........................|................................","........KKL.....................|..........LLL...................|........K.......................|.aaaaaa.KKK.....................|aaaaaaaa........................|.aaaaaa.........................|.aa..aa.........................|................................","..........M.....................|......NNN.......................|........NMM.....................|.aaaaaN.........................|aaaaaaNNN.......................|.aaaaaa.........................|.aa..aa.........................|................................",".......OOO......................|.........OPP....................|.......O........................|.aaaaaaOOO......................|aaaaaaaa........................|.aaaaaa.........................|.aa..aa.........................|................................","..........KLL...................|........K.......................|........KKK.....................|.aaaaaa.........................|aaaaaaaa........................|.aaaaaa.........................|.aa..aa.........................|................................","......QQJ.......................|........JJJ.....................|......Q.........................|.aaaaaQQQ.......................|aaaaaaaa........................|.aaaaaa.........................|.aa..aa.........................|................................",".......RRS......................|.........SSS....................|.......R........................|.aaaaaaRRR......................|aaaaaaaa........................|.aaaaaa.........................|.aa..aa.........................|................................","..........G.....................|......HHH.......................|........HGG.....................|.aaaaaH.........................|aaaaaaHHH.......................|.aaaaaa.........................|.aa..aa.........................|................................",".......III......................|.........IJJ....................|.......I........................|.aaaaaaIII......................|aaaaaaaa........................|.aaaaaa.........................|.aa..aa.........................|................................","........KKK.....................|..........KLL...................|........K.......................|.aaaaaa.KKK.....................|aaaaaaaa........................|.aaaaaa.........................|.aa..aa.........................|................................","..........M.....................|......NNM.......................|........MMM.....................|.aaaaaN.........................|aaaaaaNNN.......................|.aaaaaa.........................|.aa..aa.........................|................................","................................|................................|.aaaaaa.........................|aaaaaaaa........................|.aaaaaa.........................|.aa.............................|................................|................................","..aaaaaa........................|.aacaacaa.......................|..aaaaaa........................|......aa........................|................................|................................|................................|................................","....aaaaaa......................|...aacaacaa.....................|....aaaaaa......................|........aa......................|................................|................................|................................|................................","................................|................................|.....aaaaaa.....................|....aacaacaa....................|.....aaaaaa.....................|.....aa.........................|................................|................................","................................|................................|................................|......aaaaaa....................|.....aacaacaa...................|......aaaaaa....................|..........aa....................|................................","................................|................................|................................|........aaaaaa..................|.......aacaacaa.................|........aaaaaa..................|............aa..................|................................","................................|................................|................................|.........aaaaaa.................|........aacaacaa................|.........aaaaaa.................|.........aa.....................|................................","................................|................................|................................|...........aaaaaa...............|..........aacaacaa..............|...........aaaaaa...............|...........aa...................|................................","................................|................................|................................|............aaaaaa..............|...........aacaacaa.............|............aaaaaa..............|................aa..............|................................","................................|................................|................................|.............aaaaaa.............|............aacaacaa............|.............aaaaaa.............|.............aa.................|................................","................................|................................|................................|...............aaaaaa...........|..............aacaacaa..........|...............aaaaaa...........|...............aa...............|................................","................................|................................|................................|................aaaaaa..........|...............aacaacaa.........|................aaaaaa..........|....................aa..........|................................",".............TT.........UU......|................VVVVVV..WW......|...............VaaaaaaV.........|...............aacaacaa.........|................aaaaaa..........|....................aa..........|................................|................................",".............XX.........YY......|........................Z0......|................VVVVVV..11......|...............VaaaaaaV.22......|...............aacaacaa.........|................aaaaaa..........|....................aa..........|................................","........................33......|................VVVVVV..44......|...............VaaaaaaV.........|...............aacaacaa.........|................aaaaaa..........|....................aa..........|................................|................................","..............Z.........55......|.............66.........77......|.............WW.VVVVVV..........|...............VaaaaaaV.........|...............aacaacaa.........|................aaaaaa..........|....................aa..........|................................",".............22..........q......|.............00.VVVVVV..11......|...............VaaaaaaV.22......|...............aacaacaa.........|................aaaaaa..........|....................aa..........|................................|................................",".............88..........7......|........................99......|................VVVVVV..55......|...............VaaaaaaV.........|...............aacaacaa.........|................aaaaaa..........|....................aa..........|................................","........................7Z......|................VVVVVV..!!......|...............VaaaaaaV.YY......|...............aacaacaa.........|................aaaaaa..........|....................aa..........|................................|................................","........................22......|........................00......|................VVVVVV..........|...............VaaaaaaV.........|...............aacaacaa.........|................aaaaaa..........|....................aa..........|................................",".............@@.........88......|.............55.VVVVVV..........|...............VaaaaaaV.........|...............aacaacaa.........|................aaaaaa..........|....................aa..........|................................|................................",".............WW.................|.............77..........0......|................VVVVVV..!!......|...............VaaaaaaV.##......|...............aacaacaa.........|................aaaaaa..........|....................aa..........|................................",".............$$.........%%......|................VVVVVV..qq......|...............VaaaaaaV.........|...............aacaacaa.........|................aaaaaa..........|....................aa..........|................................|................................","................................|................................|................................|................aaaaaa..........|...............aacaacaa.........|................aaaaaa..........|....................aa..........|................................","................................|................................|................................|..................aaaaaa........|.................aacaacaa.......|..................aaaaaa........|......................aa........|................................","................................|................................|................................|...................aaaaaa.......|..................aacaacaa......|...................aaaaaa.......|...................aa...........|................................","................................|................................|................................|.....................aaaaaa.....|....................aacaacaa....|.....................aaaaaa.....|.....................aa.........|................................","................................|................................|................................|......................aaaaaa....|.....................aacaacaa...|......................aaaaaa....|..........................aa....|................................","................................|................................|................................|.......................aaaaaa...|......................aacaacaa..|.......................aaaaaa...|.......................aa.......|................................","................................|................................|................................|.........................aaaaaa.|........................aaaaaaaa|.........................aaaaaa.|.........................aa.....|................................","................................|................................|................................|........................aaaaaa..|.......................aacaacaa.|........................aaaaaa..|............................aa..|................................","................................|................................|................................|.......................aaaaaa...|......................aacaacaa..|.......................aaaaaa...|.......................aa.......|................................","................................|................................|................................|.....................aaaaaa.....|....................aacaacaa....|.....................aaaaaa.....|.....................aa.........|................................","................................|................................|................................|....................aaaaaa......|...................aacaacaa.....|....................aaaaaa......|........................aa......|................................","................................|................................|................................|...................aaaaaa.......|..................aacaacaa......|...................aaaaaa.......|...................aa...........|................................","................................|.r..............................|r^r.............................|.r................aaaaaa........|.................aacaacaa.......|..................aaaaaa........|..................aa..aa........|................................","................................|....&...........................|...&*&..........................|....&.............aaaaaa........|.................aacaacaa.......|..................aaaaaa........|..................aa..aa........|................................","................................|.......z........................|......z(z.......................|.......z..........aaaaaa........|.................aacaacaa.......|..................aaaaaa........|..................aa..aa........|................................","................................|..........z.....................|.........z)z....................|..........z.......aaaaaa........|.................aacaacaa.......|..................aaaaaa........|..................aa..aa........|................................","................................|.............&..................|............&[&.................|.............&....aaaaaa........|.................aacaacaa.......|..................aaaaaa........|..................aa..aa........|................................","................................|...............]................|..............]{]...............|...............]..aaaaaa........|.................aacaacaa.......|..................aaaaaa........|..................aa..aa........|................................","................................|...............}................|..............}<}...............|...............}..aaaaaa........|.................aacaacaa.......|..................aaaaaa........|..................aa..aa........|................................","...............}................|..............}>}...............|...............}................|..................aaaaaa........|.................aacaacaa.......|..................aaaaaa........|..................aa..aa........|................................","...............?/?..............|................?...............|................................|..................aaaaaa........|.................aacaacaa.......|..................aaaaaa........|..................aa..aa........|................................","................&...............|................................|................................|..................aaaaaa........|.................aacaacaa.......|..................aaaaaa........|..................aa..aa........|................................","................................|................................|................................|..................aaaaaa........|.................aacaacaa.......|..................aaaaaa........|..................aa..aa........|................................","................................|................................|................................|.................aaaaaa.........|................aacaacaa........|.................aaaaaa.........|.................aa.............|................................","................................|................................|................................|...............aaaaaa...........|..............aacaacaa..........|...............aaaaaa...........|...............aa...............|................................","................................|................................|................................|..............aaaaaa............|.............aacaacaa...........|..............aaaaaa............|..................aa............|................................","................................|................................|................................|.............aaaaaa.............|............aacaacaa............|.............aaaaaa.............|.............aa.................|................................","................................|................................|................................|...........aaaaaa...............|..........aacaacaa..............|...........aaaaaa...............|...........aa...................|................................","................................|................................|................................|..........aaaaaa................|.........aacaacaa...............|..........aaaaaa................|..............aa................|................................","................................|................................|................................|.........aaaaaa.................|........aacaacaa................|.........aaaaaa.................|.........aa.....................|................................","................................|................................|................................|.......aaaaaa...................|......aacaacaa..................|.......aaaaaa...................|.......aa.......................|................................","................................|................................|................................|......aaaaaa....................|.....aacaacaa...................|......aaaaaa....................|..........aa....................|................................","................................|................................|................................|....aaaaaa......................|...aacaacaa.....................|....aaaaaa......................|........aa......................|................................","................................|................................|................................|...aaaaaa.......................|..aacaacaa......................|...aaaaaa.......................|...aa...........................|................................","....Y............3..............|...........!.................Z..|.......................7........|..aaaaaa........................|.aacaacaa.......................|..aaaaaa........................|..aa..aa........................|................................","....!............7..............|...........3.................U..|.......................Z........|..aaaaaa........................|.aacaacaa.......................|..aaaaaa........................|..aa..aa........................|................................","....3............Z..............|...........7.................!..|.......................U........|..aaaaaa........................|.aacaacaa.......................|..aaaaaa........................|..aa..aa........................|................................","....7............@..............|...........;.................5..|.......................!........|..aaaaaa........................|.aacaacaa.......................|..aaaaaa........................|..aa..aa........................|................................","....7............!..............|...........@.................8..|.......................:........|..aaaaaa........................|.aacaacaa.......................|..aaaaaa........................|..aa..aa........................|................................",".,Wp9............:..............|...........!.................W..|.......................8........|..aaaaaa........................|.aacaacaa.......................|..aaaaaa........................|..aa..aa........................|................................","....!...........,Wp.............|...........W.................!..|.......................:........|..aaaaaa........................|.aacaacaa.......................|..aaaaaa........................|..aa..aa........................|................................","....W............:..............|...........8.................@..|.......................!........|..aaaaaa........................|.aacaacaa.......................|..aaaaaa........................|..aa..aa........................|................................","....8............!..............|...........5.................;..|.......................@........|..aaaaaa........................|.aacaacaa.......................|..aaaaaa........................|..aa..aa........................|................................","....5............U..............|...........!.................7..|.......................;........|..aaaaaa........................|.aacaacaa.......................|..aaaaaa........................|..aa..aa........................|................................","....!............Z..............|...........U.................3..|.......................7........|..aaaaaa........................|.aacaacaa.......................|..aaaaaa........................|..aa..aa........................|................................","....U............7..............|...........Z.................!..|.......................3........|..aaaaaa........................|.aacaacaa.......................|..aaaaaa........................|..aa..aa........................|................................","................................|................................|................................|.aaaaaa.........................|aaaaaaaa........................|.aaaaaa.........................|.aa.............................|................................","................................|................................|................................|..aaaaaa........................|.aacaacaa.......................|..aaaaaa........................|......aa........................|................................","................................|................................|................................|...aaaaaa.......................|..aacaacaa......................|...aaaaaa.......................|...aa...........................|................................","................................|................................|................................|.....aaaaaa.....................|....aacaacaa....................|.....aaaaaa.....................|.....aa.........................|................................","................................|................................|................................|......aaaaaa....................|.....aacaacaa...................|......aaaaaa....................|..........aa....................|................................","................................|................................|................................|........aaaaaa..................|.......aacaacaa.................|........aaaaaa..................|............aa..................|................................","................................|................................|................................|.........aaaaaa.................|........aacaacaa................|.........aaaaaa.................|.........aa.....................|................................","................................|................................|................................|..........aaaaaa................|.........aacaacaa...............|..........aaaaaa................|..............aa................|................................","................................|................................|................................|............aaaaaa..............|...........aacaacaa.............|............aaaaaa..............|................aa..............|................................","................................|.............aaaaaa.............|............aacaacaa............|.............aaaaaa.............|.............aa.................|................................|................................|................................","..............aaaaaa............|.............aacaacaa...........|..............aaaaaa............|..................aa............|................................|................................|................................|................................","................................|................aaaaaa..........|...............aacaacaa.........|................aaaaaa..........|....................aa..........|................................|................................|................................","................................|................................|................................|................................|................aaaaaa..........|...............aacaacaa.........|................aaaaaa..........|.................}}}}...........","................................|................................|................................|................................|................aaaaaa..........|...............aacaacaa.........|................aaaaaa..........|.................~~~~..........."]}};
-  const canvas = document.getElementById("led");
-  const label = document.getElementById("led-label");
-  const ctx = canvas.getContext("2d");
-  const COLS = 32, ROWS = 8, CELL = 16;
-  const ORDER = ["thinking", "ready", "permission", "done", "idle"];
-  let stateIdx = 0, frameIdx = 0, pinned = null;
-
-  function draw(frameStr) {
-    ctx.fillStyle = "#120c04";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    const rows = frameStr.split("|");
-    for (let y = 0; y < ROWS; y++) {
-      for (let x = 0; x < COLS; x++) {
-        const ch = rows[y][x];
-        ctx.fillStyle = ch === "." ? "#1c1407" : DATA.palette[ch];
-        ctx.beginPath();
-        ctx.arc(x * CELL + CELL / 2, y * CELL + CELL / 2, CELL / 2 - 2.2, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-  }
-
-  function tick() {
-    const state = pinned || ORDER[stateIdx];
-    const frames = DATA.states[state];
-    draw(frames[frameIdx % frames.length]);
-    label.textContent = state;
-    frameIdx++;
-    if (!pinned && frameIdx >= frames.length) {
-      frameIdx = 0;
-      stateIdx = (stateIdx + 1) % ORDER.length;
-    }
-  }
-
-  const chipsEl = document.getElementById("led-chips");
-  const chips = [];
-  ["auto"].concat(ORDER).forEach(function (name) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "led-chip" + (name === "auto" ? " active" : "");
-    b.textContent = name;
-    b.addEventListener("click", function () {
-      pinned = name === "auto" ? null : name;
-      frameIdx = 0;
-      chips.forEach(function (c) { c.classList.remove("active"); });
-      b.classList.add("active");
-      tick();
-    });
-    chips.push(b);
-    chipsEl.appendChild(b);
-  });
-
-  // the daemon's real push cadence; reduced-motion users step frames by chip click
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    setInterval(tick, 300);
-  }
-  tick();
-})();
-
-/* ---- complication rings animate in when visible ---- */
-(function () {
-  const outer = document.getElementById("ring-outer");
-  const inner = document.getElementById("ring-inner");
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) {
-        outer.style.strokeDashoffset = 314.2 * (1 - 0.62);
-        inner.style.strokeDashoffset = 226.2 * (1 - 0.38);
-        obs.disconnect();
-      }
-    });
-  }, { threshold: 0.4 });
-  obs.observe(outer.closest("svg"));
-})();
-
-/* ---- watch face: replay a chat exchange on loop ---- */
-(function () {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const user = document.getElementById("w-user");
-  const bot = document.getElementById("w-bot");
-  const text = document.getElementById("w-text");
-  const ptag = document.getElementById("w-ptag");
-  const think = document.getElementById("w-think");
-  const EXCHANGES = [
-    { q: "What did I plan for CFA week 3?",
-      partial: "Week 3 starts Financial Statement Analysis: 48 hours scheduled across…",
-      rest: "nine readings. Heaviest block is Thursday." },
-    { q: "Move tomorrow's long run to Sunday",
-      partial: "Done. Sunday is now the 14-miler and…",
-      rest: "Saturday becomes a rest day. Training log updated." },
-  ];
-  const wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
-  async function type(el, str) {
-    for (const ch of str) { el.textContent += ch; await wait(22); }
-  }
-  async function run() {
-    for (;;) {
-      for (const ex of EXCHANGES) {
-        user.classList.add("hide"); bot.classList.add("hide");
-        think.classList.add("hide"); ptag.classList.add("hide");
-        user.classList.remove("appear"); bot.classList.remove("appear");
-        await wait(700);
-        user.textContent = ex.q;
-        user.classList.remove("hide"); user.classList.add("appear");
-        await wait(900);
-        think.classList.remove("hide");
-        await wait(1700);
-        think.classList.add("hide");
-        text.textContent = "";
-        bot.classList.remove("hide"); bot.classList.add("appear");
-        await type(text, ex.partial);
-        ptag.classList.remove("hide");
-        await wait(1500);
-        ptag.classList.add("hide");
-        text.textContent = ex.partial.replace(/…$/, " ");
-        await type(text, ex.rest);
-        await wait(2800);
-      }
-    }
-  }
-  run();
-})();
-
-/* ---- plugin composer: placeholder types itself ---- */
-(function () {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const ph = document.getElementById("composer-ph");
-  const PHRASES = [
-    "How can I help you today?",
-    "Summarize my week 3 CFA notes",
-    "Audit the vault structure",
-    "File this deck next to the meeting note",
-  ];
-  const wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
-  const node = document.createTextNode("");
-  ph.textContent = "";
-  ph.appendChild(node);
-  ph.classList.add("type-caret");
-  async function run() {
-    for (let i = 0; ; i = (i + 1) % PHRASES.length) {
-      const p = PHRASES[i];
-      for (let n = 1; n <= p.length; n++) { node.textContent = p.slice(0, n); await wait(38); }
-      await wait(2200);
-      for (let n = p.length; n >= 0; n--) { node.textContent = p.slice(0, n); await wait(12); }
-      await wait(500);
-    }
-  }
-  run();
-})();
-
-/* ---- live repo stats from the GitHub API (no auth, fails silently) ---- */
-(function () {
-  function rel(iso) {
-    const s = (Date.now() - new Date(iso).getTime()) / 1000;
-    if (s < 3600) return Math.max(1, Math.floor(s / 60)) + "m ago";
-    if (s < 86400) return Math.floor(s / 3600) + "h ago";
-    if (s < 2592000) return Math.floor(s / 86400) + "d ago";
-    return Math.floor(s / 2592000) + "mo ago";
-  }
-  document.querySelectorAll(".sec-head[data-repo]").forEach(function (head) {
-    fetch("https://api.github.com/repos/HenryOrtega9/" + head.dataset.repo)
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) {
-        if (!d || !d.pushed_at) return;
-        const span = document.createElement("span");
-        span.className = "repo-meta";
-        if (d.stargazers_count > 0) {
-          const star = document.createElement("span");
-          star.className = "star";
-          star.textContent = "★ " + d.stargazers_count;
-          span.appendChild(star);
-          span.appendChild(document.createTextNode(" · "));
-        }
-        span.appendChild(document.createTextNode("pushed " + rel(d.pushed_at)));
-        head.appendChild(span);
-      })
-      .catch(function () {});
-  });
-})();
-</script>
 
 </body>
 </html>
