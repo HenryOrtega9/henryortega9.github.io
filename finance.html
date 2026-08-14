@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Henry Ortega · Finance Projects</title>
+<meta name="description" content="Finance and analytics case studies: statistical modeling and optimization on real regulatory data.">
+<link rel="icon" href="assets/askclaude-icon.png">
+<style>
+  :root {
+    --bg: #0d0f12;
+    --panel: #15181d;
+    --panel-2: #1b1f26;
+    --line: #262b33;
+    --text: #e8e6e3;
+    --muted: #9aa0a8;
+    --coral: #e8704a;
+    --mint: #5fd4a7;
+    --amber: #e3b341;
+    --blue: #6cb2f5;
+    --red: #e06c75;
+    --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--coral); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+
+  header { padding: 64px 0 48px; }
+  .kicker {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--coral);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.12; margin: 10px 0 18px; font-weight: 700; }
+  h1 .accent { color: var(--coral); }
+  .lede { max-width: 680px; color: var(--muted); font-size: 18px; }
+  .hero-links { margin-top: 26px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block;
+    padding: 9px 18px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 14px;
+    background: var(--panel);
+  }
+  .btn:hover { border-color: var(--coral); text-decoration: none; }
+  .btn.primary { background: var(--coral); border-color: var(--coral); color: #16110e; font-weight: 600; }
+
+  section { padding: 40px 0; border-top: 1px solid var(--line); }
+  .sec-head { margin-bottom: 8px; }
+  .sec-head .num { font-family: var(--mono); color: var(--coral); font-size: 14px; margin-right: 10px; }
+  h2 { font-size: 26px; display: inline; }
+  .tags { margin: 10px 0 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    padding: 2px 10px;
+  }
+  .cols { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 36px; align-items: center; }
+  .cols > * { min-width: 0; }
+  .copy p { color: var(--muted); margin-bottom: 12px; }
+  .copy ul { color: var(--muted); margin: 0 0 12px 18px; }
+  .copy li { margin-bottom: 6px; }
+  .copy strong { color: var(--text); }
+  @media (max-width: 800px) {
+    .cols { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- stat row ---------- */
+  .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0 28px; }
+  .stat {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .stat b { display: block; font-size: 22px; font-family: var(--mono); color: var(--text); }
+  .stat b.up { color: var(--mint); }
+  .stat span { font-size: 12px; color: var(--muted); }
+  @media (max-width: 800px) {
+    .stat-row { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ---------- reallocation chart (hand-built, values from the Solver run) ---------- */
+  .chart-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 20px 14px;
+    box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+  }
+  .chart-card h3 { font-size: 14px; margin-bottom: 2px; }
+  .chart-card .sub { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 14px; }
+  .bar-row { display: grid; grid-template-columns: 118px 1fr 58px; gap: 10px; align-items: center; margin-bottom: 9px; }
+  .bar-row .lbl { font-size: 12px; color: var(--muted); text-align: right; line-height: 1.25; }
+  .bar-row .val { font-family: var(--mono); font-size: 11.5px; }
+  .bar-row .val.up { color: var(--mint); }
+  .bar-row .val.down { color: var(--red); }
+  .track { position: relative; height: 16px; }
+  .track::before {
+    content: ""; position: absolute; left: 50%; top: -4px; bottom: -4px;
+    width: 1px; background: var(--line);
+  }
+  .bar { position: absolute; top: 2px; height: 12px; border-radius: 3px; width: 0; transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+  .bar.up   { left: 50%; background: linear-gradient(90deg, #3f9a77, var(--mint)); }
+  .bar.down { right: 50%; background: linear-gradient(270deg, #a6535c, var(--red)); border-radius: 3px; }
+  .chart-note { font-family: var(--mono); font-size: 10.5px; color: var(--muted); margin-top: 12px; text-align: center; }
+
+  .disclaimer {
+    margin-top: 28px;
+    border-left: 3px solid var(--amber);
+    background: var(--panel);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 18px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 28px 0 48px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="kicker"><a href="index.html" style="color:var(--muted)">Henry Ortega</a> · Finance Projects</div>
+  <h1>Analytics on <span class="accent">real financial data</span></h1>
+  <p class="lede">
+    Case studies from my MBA and independent work: statistical modeling, regulatory
+    data pipelines, and optimization, each one ending in a decision rather than a
+    dashboard. First entry below; more to come.
+  </p>
+  <div class="hero-links">
+    <a class="btn" href="index.html">← Software projects</a>
+    <a class="btn" href="https://github.com/HenryOrtega9">GitHub: HenryOrtega9</a>
+  </div>
+</header>
+
+<section class="wrap">
+  <div class="sec-head">
+    <span class="num">01</span><h2>Bank credit risk: from FDIC filings to a loan-mix decision</h2>
+  </div>
+  <div class="tags">
+    <span class="tag">Python</span><span class="tag">FDIC BankFind API</span>
+    <span class="tag">regression</span><span class="tag">ANOVA · chi-square</span>
+    <span class="tag">linear programming</span><span class="tag">Excel Solver</span>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat"><b>2,479</b><span>U.S. banks, Q1 2026 call reports, &gt;$300M assets</span></div>
+    <div class="stat"><b>7.60%</b><span>the client bank's Texas ratio vs 6.77% model-predicted</span></div>
+    <div class="stat"><b class="up">−$387M</b><span>expected problem assets under the optimal loan mix</span></div>
+    <div class="stat"><b>$0</b><span>cost to portfolio yield; book held at $541.3B</span></div>
+  </div>
+
+  <div class="cols">
+    <div class="copy">
+      <p>
+        A quarter-long statistics project built as a consulting engagement: what drives
+        credit-distress risk across the U.S. banking system, and what should one major
+        bank change to reduce its own? The distress gauge is the
+        <strong>Texas ratio</strong>: problem assets over the capital available to
+        absorb them.
+      </p>
+      <ul>
+        <li><strong>Data engineering.</strong> A Python script pulls every Q1 2026
+        call report from the FDIC BankFind Suite APIs, joins financials to the
+        institution directory, applies documented inclusion rules, and lands
+        2,479 banks with 16 analysis variables. Fully reproducible; the quarter and
+        asset threshold are configurable.</li>
+        <li><strong>Statistical arc.</strong> Each stage narrowed the next: ANOVA
+        showed bank size alone explains nothing (p = 0.286), goodness-of-fit rejected
+        normality and forced a log transform, and the regression found the elevated
+        ratio is structural, driven by the loan mix the bank actually controls.</li>
+        <li><strong>The decision.</strong> A linear program over the six-segment loan
+        book found the rotation shown here: out of CRE income property, multifamily,
+        and C&amp;I; into residential, construction, and consumer. Expected problem
+        assets fall 6.96% with yield held exactly constant.</li>
+      </ul>
+      <p>
+        <a class="btn primary" href="assets/bank-credit-risk-carousel.pdf">Read the 7-slide briefing (PDF) →</a>
+      </p>
+    </div>
+    <div class="visual">
+      <div class="chart-card">
+        <h3>The optimal reallocation</h3>
+        <div class="sub">Solver LP result · change vs current balance ($B)</div>
+        <div class="bar-row"><span class="lbl">Residential</span><div class="track"><div class="bar up" data-w="50"></div></div><span class="val up">+57.7</span></div>
+        <div class="bar-row"><span class="lbl">Construction</span><div class="track"><div class="bar up" data-w="5.85"></div></div><span class="val up">+6.7</span></div>
+        <div class="bar-row"><span class="lbl">Consumer</span><div class="track"><div class="bar up" data-w="1.95"></div></div><span class="val up">+2.3</span></div>
+        <div class="bar-row"><span class="lbl">Multifamily</span><div class="track"><div class="bar down" data-w="11.45"></div></div><span class="val down">−13.2</span></div>
+        <div class="bar-row"><span class="lbl">C&amp;I</span><div class="track"><div class="bar down" data-w="18.05"></div></div><span class="val down">−20.8</span></div>
+        <div class="bar-row"><span class="lbl">CRE income property</span><div class="track"><div class="bar down" data-w="28.3"></div></div><span class="val down">−32.7</span></div>
+        <div class="chart-note">book fixed at $541.3B · expected problem assets −6.96% · yield unchanged</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    Academic case study for INFO 4610 (Statistics &amp; Analytics), MBA at the Daniels
+    College of Business. Built entirely on public FDIC call-report data; the "client"
+    framing is a course device, and the analysis represents no actual engagement.
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Henry Ortega · MBA candidate (Finance), Daniels College of Business ·
+    <a href="https://github.com/HenryOrtega9">github.com/HenryOrtega9</a>
+    <br>The chart above is hand-built HTML and CSS from the model's actual output. No screenshots, no stock art.
+  </div>
+</footer>
+
+<script>
+(function () {
+  const bars = document.querySelectorAll(".bar");
+  const grow = () => bars.forEach(b => { b.style.width = b.dataset.w + "%"; });
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some(e => e.isIntersecting)) { grow(); io.disconnect(); }
+    }, { threshold: 0.3 });
+    io.observe(document.querySelector(".chart-card"));
+  } else { grow(); }
+})();
+</script>
+
+</body>
+</html>
