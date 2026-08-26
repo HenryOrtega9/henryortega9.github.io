@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Henry Ortega · Claude Code Tools</title>
-<meta name="description" content="Tools built around Claude Code: a watchOS client, an Obsidian chat plugin, a PTY bridge daemon, a hardware status display, and an Office file viewer.">
+<meta name="description" content="Tools built around Claude Code: an Obsidian chat plugin, an iPhone app, a watchOS client, a PTY bridge daemon, a hardware status display, and an Office file viewer.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://henryortega9.github.io/claude.html">
 <meta property="og:title" content="Henry Ortega · Claude Code Tools">
-<meta property="og:description" content="An ecosystem of self-built clients and daemons that put one AI coding agent on every surface: Obsidian, Apple Watch, and a desk LED display.">
+<meta property="og:description" content="An ecosystem of self-built clients and daemons that put one AI coding agent on every surface: Obsidian, iPhone, Apple Watch, and a desk LED display.">
 <meta property="og:image" content="https://henryortega9.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -371,6 +371,42 @@
     .doc-line, .slide .t, .slide .l, .cell { animation: none; }
   }
 
+  /* ---------- ecosystem web ---------- */
+  .eco-web { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--bg); }
+  .eco-web svg { display: block; width: 100%; height: auto; }
+  .eco-cap { margin-top: 10px; font-size: 12.5px; color: var(--muted); text-align: right; }
+
+  /* ---------- phone mock ---------- */
+  .phone-scene { display: flex; justify-content: center; }
+  .phone {
+    width: 236px; height: 480px;
+    background: #000;
+    border: 3px solid #2c2f35;
+    border-radius: 38px;
+    padding: 12px 10px;
+    position: relative;
+    box-shadow: 0 18px 50px rgba(0,0,0,0.55);
+  }
+  .notch { position: absolute; top: 10px; left: 50%; width: 76px; height: 20px; margin-left: -38px; background: #000; border-radius: 12px; z-index: 2; }
+  .phone .screen { height: 100%; border-radius: 28px; background: #11151c; overflow: hidden; display: flex; flex-direction: column; padding: 30px 10px 10px; gap: 6px; position: relative; }
+  .p-status { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 9.5px; color: var(--muted); padding: 0 6px; margin-top: -20px; }
+  .p-net { color: var(--mint); }
+  .p-head { font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 4px; padding: 6px 2px 2px; }
+  .p-tabs { margin-left: auto; display: flex; gap: 4px; }
+  .p-chat { flex: 1; display: flex; flex-direction: column; gap: 6px; padding-top: 4px; }
+  .p-tool { font-family: var(--mono); font-size: 9.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 3px 7px; align-self: flex-start; }
+  .p-notif {
+    background: #1b1f26; border: 1px solid var(--line); border-radius: 12px;
+    padding: 7px 10px; font-size: 10px; line-height: 1.35;
+    animation: notif 7s ease infinite;
+  }
+  .p-notif b { display: block; color: var(--text); }
+  .p-notif span { color: var(--muted); }
+  @keyframes notif { 0%, 55% { opacity: 0; transform: translateY(8px); } 65%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  .p-composer { display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 18px; padding: 5px 6px 5px 12px; font-size: 11px; color: #5b626b; background: #151a22; }
+  .p-composer .send { margin-left: 0; width: 22px; height: 22px; font-size: 10px; }
+  @media (prefers-reduced-motion: reduce) { .p-notif { animation: none; } }
+
   footer {
     border-top: 1px solid var(--line);
     padding: 36px 0 56px;
@@ -386,8 +422,8 @@
   <h1>Tools I built around <span class="accent">Claude Code</span></h1>
   <p class="lede">
     An ecosystem of self-built clients and daemons that put one AI coding agent on every
-    surface I use: an Obsidian plugin, an Apple Watch app, a hardware status display,
-    and the Mac-side infrastructure that ties them together. All open source.
+    surface I use: an Obsidian plugin, an iPhone app, an Apple Watch app, a hardware
+    status display, and the Mac-side infrastructure that ties them together. All open source.
   </p>
   <div class="hero-links">
     <a class="btn" href="index.html">← Home</a>
@@ -407,7 +443,8 @@
     <p>
       Once an AI agent effectively lived in my notes, every project here followed from
       the same question: <strong>where else do I want to reach it?</strong> Inside
-      Obsidian as a first-class chat panel. From my wrist mid-run. As a glance across
+      Obsidian as a first-class chat panel. From my phone anywhere on the tailnet.
+      From my wrist mid-run. As a glance across
       the desk while it works. In the Office files sitting between the notes. Each
       tool below is one answer, and they all share the same Mac, the same vault, and
       the same agent.
@@ -418,27 +455,91 @@
 <section id="ecosystem" class="wrap diagram">
   <div class="sec-head"><span class="num">00</span><h2>The ecosystem</h2></div>
   <p class="copy lede" style="font-size:15px; margin-bottom:20px;">
-    Everything routes through one Mac running Claude Code. Each surface speaks the
-    protocol that fits it best.
+    One Mac runs Claude Code against one Obsidian vault. Every tool below is a
+    different way to reach that pair, and each one speaks the protocol that fits its
+    surface. The label on each spoke is the wire it travels.
   </p>
-  <div class="diagram-grid">
-    <div>
-      <div class="node"><b>Obsidian plugin</b><span>chat UI in the vault</span></div>
-      <div class="link-label">stream-json over stdio<span class="flow-dot"></span></div>
-    </div>
-    <div>
-      <div class="node"><b>Apple Watch app</b><span>chat, sessions, usage rings</span></div>
-      <div class="link-label">HTTP over Tailscale, via bridge daemon<span class="flow-dot" style="animation-delay:0.7s"></span></div>
-    </div>
-    <div>
-      <div class="node"><b>TC001 LED matrix</b><span>physical status light</span></div>
-      <div class="link-label">AWTRIX HTTP API, via launchd daemon<span class="flow-dot" style="animation-delay:1.4s"></span></div>
-    </div>
+  <div class="eco-web">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" width="100%" role="img" aria-label="Web of tools connected to Claude Code and the Obsidian second brain">
+<style>
+ .eco-bg{fill:#0d0f12}
+ .eco-edge{fill:none;stroke:#3a414b;stroke-width:1.6}
+ .eco-flow{fill:none;stroke-width:2;stroke-dasharray:6 14;stroke-linecap:round;animation:ecoflow 2.4s linear infinite}
+ @keyframes ecoflow{to{stroke-dashoffset:-40}}
+ @media (prefers-reduced-motion:reduce){.eco-flow{animation:none;opacity:.6}}
+ .eco-node{fill:#15181d;stroke:#262b33;stroke-width:1.2}
+ .eco-t{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;fill:#e8e6e3;font-size:15px;font-weight:700}
+ .eco-s{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;fill:#9aa0a8;font-size:11px}
+ .eco-p{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;fill:#9aa0a8;font-size:10.5px}
+ .eco-pbg{fill:#0d0f12;stroke:#262b33;stroke-width:1;rx:6}
+ .eco-hub{fill:#1b1f26;stroke:#3a2e28;stroke-width:1.5}
+ .eco-hubt{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;fill:#e8e6e3;font-size:13px;font-weight:700}
+ .eco-hubs{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;fill:#9aa0a8;font-size:10.5px}
+</style>
+<rect class="eco-bg" width="1000" height="660" rx="14"/>
+<line class="eco-edge" x1="500.0" y1="318.0" x2="188.2" y2="199.0"/>
+<line class="eco-flow" style="stroke:#6cb2f5;animation-delay:0.00s" x1="188.2" y1="199.0" x2="500.0" y2="318.0"/>
+<line class="eco-edge" x1="500.0" y1="318.0" x2="811.8" y2="199.0"/>
+<line class="eco-flow" style="stroke:#5fd4a7;animation-delay:0.35s" x1="811.8" y1="199.0" x2="500.0" y2="318.0"/>
+<line class="eco-edge" x1="500.0" y1="318.0" x2="811.8" y2="437.0"/>
+<line class="eco-flow" style="stroke:#e8704a;animation-delay:0.70s" x1="811.8" y1="437.0" x2="500.0" y2="318.0"/>
+<line class="eco-edge" x1="500.0" y1="318.0" x2="188.2" y2="437.0"/>
+<line class="eco-flow" style="stroke:#e3b341;animation-delay:1.05s" x1="188.2" y1="437.0" x2="500.0" y2="318.0"/>
+<line class="eco-edge" x1="500.0" y1="318.0" x2="500.0" y2="556.0"/>
+<line class="eco-flow" style="stroke:#e06c75;animation-delay:1.40s" x1="500.0" y1="556.0" x2="500.0" y2="318.0"/>
+<line class="eco-edge" x1="500.0" y1="318.0" x2="500.0" y2="80.0"/>
+<line class="eco-flow" style="stroke:#c7a4ff;animation-delay:1.75s" x1="500.0" y1="80.0" x2="500.0" y2="318.0"/>
+<rect class="eco-pbg" x="234.5" y="236.6" width="156.8" height="20"/>
+<text class="eco-p" x="312.9" y="250.6" text-anchor="middle">stream-json over stdio</text>
+<rect class="eco-pbg" x="544.7" y="236.6" width="284.8" height="20"/>
+<text class="eco-p" x="687.1" y="250.6" text-anchor="middle">WebSocket + seq replay · :8788 · Tailscale</text>
+<rect class="eco-pbg" x="570.3" y="379.4" width="233.6" height="20"/>
+<text class="eco-p" x="687.1" y="393.4" text-anchor="middle">HTTP · bridge.py :8787 · Tailscale</text>
+<rect class="eco-pbg" x="189.7" y="379.4" width="246.4" height="20"/>
+<text class="eco-p" x="312.9" y="393.4" text-anchor="middle">LibreOffice headless · CLI shell-out</text>
+<rect class="eco-pbg" x="383.2" y="484.1" width="233.6" height="20"/>
+<text class="eco-p" x="500.0" y="498.1" text-anchor="middle">AWTRIX HTTP · launchd state daemon</text>
+<rect class="eco-pbg" x="437.6" y="165.2" width="124.8" height="20"/>
+<text class="eco-p" x="500.0" y="179.2" text-anchor="middle">usage API polling</text>
+<ellipse class="eco-hub" cx="500" cy="318" rx="112" ry="78"/>
+<text x="448" y="340" text-anchor="middle" font-size="62" font-weight="700" fill="#e8704a" font-family="-apple-system,Segoe UI,sans-serif">✱</text>
+<g transform="translate(550,320) scale(1.15)">
+ <polygon points="0,-30 22,-18 16,26 -8,32 -24,4" fill="#7c3aed"/>
+ <polygon points="0,-30 22,-18 6,-4" fill="#a78bfa" opacity="0.9"/>
+ <polygon points="0,-30 6,-4 -24,4" fill="#8b5cf6"/>
+ <polygon points="6,-4 22,-18 16,26" fill="#6d28d9"/>
+ <polygon points="6,-4 16,26 -8,32 -24,4" fill="#5b21b6"/>
+</g>
+<rect x="364" y="404" width="272" height="40" rx="8" fill="#0d0f12"/>
+<text class="eco-hubt" x="500" y="418" text-anchor="middle">Claude Code + Obsidian vault</text>
+<text class="eco-hubs" x="500" y="435" text-anchor="middle">one Mac · one agent · one second brain</text>
+<rect class="eco-node" x="70.2" y="172.0" width="236" height="54" rx="10"/>
+<rect x="70.2" y="172.0" width="4" height="54" rx="2" fill="#6cb2f5"/>
+<text class="eco-t" x="86.2" y="195.0">Obsidian plugin</text>
+<text class="eco-s" x="86.2" y="214.0">claude-cli-chat · chat panel in the vault</text>
+<rect class="eco-node" x="693.8" y="172.0" width="236" height="54" rx="10"/>
+<rect x="693.8" y="172.0" width="4" height="54" rx="2" fill="#5fd4a7"/>
+<text class="eco-t" x="709.8" y="195.0">iPhone app</text>
+<text class="eco-s" x="709.8" y="214.0">Claude &amp; Second Brain · WKWebView</text>
+<rect class="eco-node" x="693.8" y="410.0" width="236" height="54" rx="10"/>
+<rect x="693.8" y="410.0" width="4" height="54" rx="2" fill="#e8704a"/>
+<text class="eco-t" x="709.8" y="433.0">Apple Watch app</text>
+<text class="eco-s" x="709.8" y="452.0">AskClaude · chat, sessions, usage rings</text>
+<rect class="eco-node" x="70.2" y="410.0" width="236" height="54" rx="10"/>
+<rect x="70.2" y="410.0" width="4" height="54" rx="2" fill="#e3b341"/>
+<text class="eco-t" x="86.2" y="433.0">Office viewer</text>
+<text class="eco-s" x="86.2" y="452.0">obsidian-msoffice-viewer · docx/pptx/xlsx</text>
+<rect class="eco-node" x="382.0" y="529.0" width="236" height="54" rx="10"/>
+<rect x="382.0" y="529.0" width="4" height="54" rx="2" fill="#e06c75"/>
+<text class="eco-t" x="398.0" y="552.0">TC001 LED matrix</text>
+<text class="eco-s" x="398.0" y="571.0">physical status light on the desk</text>
+<rect class="eco-node" x="382.0" y="53.0" width="236" height="54" rx="10"/>
+<rect x="382.0" y="53.0" width="4" height="54" rx="2" fill="#c7a4ff"/>
+<text class="eco-t" x="398.0" y="76.0">Usage menu bar</text>
+<text class="eco-s" x="398.0" y="95.0">claude-usage-bar · macOS menu bar</text>
+</svg>
   </div>
-  <div class="hub">
-    <b>Claude Code CLI on the Mac</b>
-    <span>subprocesses, a PTY-held interactive session, and a state emitter</span>
-  </div>
+  <p class="eco-cap">Hand-drawn SVG. <a href="assets/ecosystem-web.svg">Open the graphic on its own →</a></p>
 </section>
 
 <section class="wrap">
@@ -503,8 +604,65 @@
 </section>
 
 <section class="wrap">
+  <div class="sec-head">
+    <span class="num">02</span><h2>Claude &amp; Second Brain</h2>
+    <a class="repo-link" href="https://github.com/HenryOrtega9/claude-cli-chat/tree/main/ios">claude-cli-chat/ios →</a>
+  </div>
+  <div class="tags">
+    <span class="tag">Swift · SwiftUI</span><span class="tag">WKWebView</span>
+    <span class="tag">Node gateway daemon</span><span class="tag">WebSocket</span>
+    <span class="tag">Tailscale</span>
+  </div>
+  <div class="cols flip">
+    <div class="copy">
+      <p>
+        An iPhone app for chatting with Claude Code about the vault from anywhere on
+        my tailnet. The phone is a thin native shell: a WKWebView hosts the same
+        TypeScript chat UI as the Obsidian plugin, and all Claude execution stays on
+        the Mac, so the app bills against the same subscription cap as the desktop.
+      </p>
+      <ul>
+        <li><strong>Gateway daemon on the Mac.</strong> A Node service under launchd
+        runs one <code style="font-family:var(--mono);font-size:12px">claude --print</code>
+        stream-json child per tab and multiplexes every tab down a single hand-rolled
+        WebSocket, bound to the Tailscale interface only.</li>
+        <li><strong>Reconnects never lose a turn.</strong> Every frame carries a
+        per-tab monotonic <code style="font-family:var(--mono);font-size:12px">seq</code>
+        and lands in a replay ring plus an on-disk spill; the phone resubscribes with
+        its cursors and the server replays exactly the gap.</li>
+        <li><strong>Background done notifications.</strong> Leaving the app parks a
+        background long-poll; when the turn finishes, iOS wakes the app and a local
+        notification deep-links back to the tab.</li>
+        <li><strong>One codebase, three hosts.</strong> The plugin, a desktop quick-chat
+        window, and the phone share the same renderer behind a platform seam.</li>
+        <li><strong>Built in a day with a 5-agent workflow</strong>, then hardened by
+        an 8-agent review that closed 39 findings, including two token-exposure holes.</li>
+      </ul>
+    </div>
+    <div class="visual phone-scene">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="screen">
+          <div class="p-status"><span>9:41</span><span class="p-net">Tailscale · connected</span></div>
+          <div class="p-head"><span class="ast-sm">✱</span> Second Brain <span class="p-tabs"><span class="tab-pill active">1</span><span class="tab-pill">2</span><span class="tab-pill">+</span></span></div>
+          <div class="p-chat">
+            <div class="bubble user">Summarize what I logged for CFA this week</div>
+            <div class="bubble bot">Three sessions, 11.5 hours. Quant Methods finished; Financial Statement Analysis starts Monday per the study guide.<span class="ptag">seq 412 · replayed</span></div>
+            <div class="bubble user">Add a note to the study log</div>
+            <div class="p-tool">✎ Edit · CFA Level 1/Study Log.md</div>
+            <div class="thinking">thinking <i>·</i><i>·</i><i>·</i></div>
+          </div>
+          <div class="p-notif"><b>Claude &amp; Second Brain</b><span>Turn finished in tab 1 · tap to open</span></div>
+          <div class="p-composer"><span>Message…</span><span class="send">➤</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
   <div class="sec-head" data-repo="ask-claude-watch">
-    <span class="num">02</span><h2>AskClaude</h2>
+    <span class="num">03</span><h2>AskClaude</h2>
     <a class="repo-link" href="https://github.com/HenryOrtega9/ask-claude-watch">ask-claude-watch →</a>
   </div>
   <div class="tags">
@@ -558,7 +716,7 @@
 
 <section class="wrap">
   <div class="sec-head">
-    <span class="num">03</span><h2>TC001 status display</h2>
+    <span class="num">04</span><h2>TC001 status display</h2>
     <a class="repo-link" href="https://github.com/HenryOrtega9/claude-cli-chat/tree/main/scripts">claude-cli-chat/scripts →</a>
   </div>
   <div class="tags">
@@ -596,7 +754,7 @@
 
 <section class="wrap">
   <div class="sec-head" data-repo="obsidian-msoffice-viewer">
-    <span class="num">04</span><h2>Microsoft Office Viewer</h2>
+    <span class="num">05</span><h2>Microsoft Office Viewer</h2>
     <a class="repo-link" href="https://github.com/HenryOrtega9/obsidian-msoffice-viewer">obsidian-msoffice-viewer →</a>
   </div>
   <div class="tags">
