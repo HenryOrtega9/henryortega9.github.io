@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Henry Ortega · Claude Code Tools</title>
-<meta name="description" content="Tools built around Claude Code: an Obsidian chat plugin, an iPhone app, a watchOS client, a PTY bridge daemon, a hardware status display, and an Office file viewer.">
+<meta name="description" content="Tools built around Claude Code: an Obsidian chat plugin, an iPhone and iPad app, a watchOS client, a PTY bridge daemon, a hardware status display, and an Office file viewer.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://henryortega9.github.io/claude.html">
 <meta property="og:title" content="Henry Ortega · Claude Code Tools">
-<meta property="og:description" content="An ecosystem of self-built clients and daemons that put one AI coding agent on every surface: Obsidian, iPhone, Apple Watch, and a desk LED display.">
+<meta property="og:description" content="An ecosystem of self-built clients and daemons that put one AI coding agent on every surface: Obsidian, iPhone, iPad, Apple Watch, and a desk LED display.">
 <meta property="og:image" content="https://henryortega9.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -422,7 +422,7 @@
   <h1>Tools I built around <span class="accent">Claude Code</span></h1>
   <p class="lede">
     An ecosystem of self-built clients and daemons that put one AI coding agent on every
-    surface I use: an Obsidian plugin, an iPhone app, an Apple Watch app, a hardware
+    surface I use: an Obsidian plugin, an iPhone and iPad app, an Apple Watch app, a hardware
     status display, and the Mac-side infrastructure that ties them together. All open source.
   </p>
   <div class="hero-links">
@@ -519,7 +519,7 @@
 <text class="eco-s" x="86.2" y="214.0">claude-cli-chat · chat panel in the vault</text>
 <rect class="eco-node" x="693.8" y="172.0" width="236" height="54" rx="10"/>
 <rect x="693.8" y="172.0" width="4" height="54" rx="2" fill="#5fd4a7"/>
-<text class="eco-t" x="709.8" y="195.0">iPhone app</text>
+<text class="eco-t" x="709.8" y="195.0">iPhone + iPad app</text>
 <text class="eco-s" x="709.8" y="214.0">Claude &amp; Second Brain · WKWebView</text>
 <rect class="eco-node" x="693.8" y="410.0" width="236" height="54" rx="10"/>
 <rect x="693.8" y="410.0" width="4" height="54" rx="2" fill="#e8704a"/>
@@ -606,7 +606,7 @@
 <section class="wrap">
   <div class="sec-head">
     <span class="num">02</span><h2>Claude &amp; Second Brain</h2>
-    <a class="repo-link" href="https://github.com/HenryOrtega9/claude-cli-chat/tree/main/ios">claude-cli-chat/ios →</a>
+    <a class="repo-link" href="https://github.com/HenryOrtega9/claude-cli-chat/tree/main/apps/ios">claude-cli-chat/apps/ios →</a>
   </div>
   <div class="tags">
     <span class="tag">Swift · SwiftUI</span><span class="tag">WKWebView</span>
@@ -616,8 +616,8 @@
   <div class="cols flip">
     <div class="copy">
       <p>
-        An iPhone app for chatting with Claude Code about the vault from anywhere on
-        my tailnet. The phone is a thin native shell: a WKWebView hosts the same
+        An iPhone and iPad app for chatting with Claude Code about the vault from anywhere on
+        my tailnet. Each device is a thin native shell: a WKWebView hosts the same
         TypeScript chat UI as the Obsidian plugin, and all Claude execution stays on
         the Mac, so the app bills against the same subscription cap as the desktop.
       </p>
@@ -633,8 +633,13 @@
         <li><strong>Background done notifications.</strong> Leaving the app parks a
         background long-poll; when the turn finishes, iOS wakes the app and a local
         notification deep-links back to the tab.</li>
-        <li><strong>One codebase, three hosts.</strong> The plugin, a desktop quick-chat
-        window, and the phone share the same renderer behind a platform seam.</li>
+        <li><strong>One codebase, every screen.</strong> The plugin, a desktop
+        quick-chat window, and the iPhone/iPad app share the same renderer behind a
+        platform seam — the monorepo keeps one app per folder over one shared core.</li>
+        <li><strong>Runs native on iPad</strong> with all orientations and Split View;
+        with a hardware keyboard attached (detected via GCKeyboard, with a keydown
+        heuristic fallback) Enter sends and Shift+Enter newlines, while the software
+        keyboard keeps return-as-newline.</li>
         <li><strong>Built in a day with a 5-agent workflow</strong>, then hardened by
         an 8-agent review that closed 39 findings, including two token-exposure holes.</li>
       </ul>
